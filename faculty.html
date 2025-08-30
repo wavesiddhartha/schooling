@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty - Alpine High School</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .page-hero {
+            padding: 150px 0 100px;
+            background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .page-hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .page-hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .leadership-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+        
+        .leadership-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .leadership-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .leadership-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .leadership-info {
+            padding: 2.5rem;
+        }
+        
+        .leadership-info h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .leadership-title {
+            color: #10b981;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .leadership-bio {
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .credentials {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .credentials h4 {
+            color: #1e293b;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .credentials p {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        
+        .departments-section {
+            padding: 100px 0;
+            background: #f8fafc;
+        }
+        
+        .department {
+            margin-bottom: 4rem;
+        }
+        
+        .department-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .department-header h3 {
+            font-size: 2rem;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+        
+        .department-header p {
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+        
+        .department-faculty {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .faculty-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .faculty-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .faculty-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .faculty-info {
+            padding: 1.5rem;
+        }
+        
+        .faculty-info h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .faculty-subject {
+            color: #2563eb;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+        }
+        
+        .faculty-bio {
+            color: #64748b;
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+        
+        .join-team-section {
+            padding: 100px 0;
+            background: #1e293b;
+            color: white;
+            text-align: center;
+        }
+        
+        .join-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .join-content p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .join-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .join-stat {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 12px;
+        }
+        
+        .join-stat h3 {
+            font-size: 2rem;
+            color: #3b82f6;
+            margin-bottom: 0.5rem;
+        }
+        
+        .join-stat p {
+            color: #cbd5e1;
+            margin: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .leadership-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .department-faculty {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+            
+            .join-content h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2><a href="index.html" style="color: inherit; text-decoration: none;">Alpine High School</a></h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="students.html" class="nav-link">Students</a></li>
+                <li><a href="parents.html" class="nav-link">Parents</a></li>
+                <li><a href="teachers.html" class="nav-link active">Teachers</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="admissions.html" class="nav-link">Admissions</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="admissions.html" class="cta-button">Apply Now</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Our Faculty</h1>
+            <p>Meet the passionate educators, researchers, and mentors who inspire excellence and guide our students toward their brightest futures.</p>
+        </div>
+    </section>
+
+    <!-- Leadership Team -->
+    <section class="leadership-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Leadership Team</h2>
+                <p>Visionary leaders dedicated to educational excellence</p>
+            </div>
+            <div class="leadership-grid">
+                <div class="leadership-card">
+                    <img src="https://images.unsplash.com/photo-1559209172-6445e9359963?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=685&q=80" alt="Dr. Emily Foster">
+                    <div class="leadership-info">
+                        <h3>Dr. Emily Foster</h3>
+                        <div class="leadership-title">Principal & Educational Leader</div>
+                        <p class="leadership-bio">Dr. Foster brings over 20 years of educational leadership experience to EduVerse Academy. Her vision of personalized learning and innovative teaching has transformed countless students' academic journeys.</p>
+                        <div class="credentials">
+                            <h4>Education & Credentials:</h4>
+                            <p>Ph.D. in Educational Leadership, Harvard University<br>
+                            M.Ed. in Curriculum & Instruction, Stanford University<br>
+                            Former Principal at Distinguished Schools</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="leadership-card">
+                    <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Mr. James Wilson">
+                    <div class="leadership-info">
+                        <h3>Mr. James Wilson</h3>
+                        <div class="leadership-title">Vice Principal & Academic Director</div>
+                        <p class="leadership-bio">Mr. Wilson oversees curriculum development and academic programs across all grade levels. His expertise in mathematics education and data-driven instruction has elevated academic achievement school-wide.</p>
+                        <div class="credentials">
+                            <h4>Education & Credentials:</h4>
+                            <p>M.S. in Mathematics Education, MIT<br>
+                            B.S. in Mathematics, UC Berkeley<br>
+                            Certified in Advanced Educational Leadership</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Department Faculty -->
+    <section class="departments-section">
+        <div class="container">
+            <!-- Mathematics Department -->
+            <div class="department">
+                <div class="department-header">
+                    <h3>Mathematics Department</h3>
+                    <p>Building analytical thinking and problem-solving skills</p>
+                </div>
+                <div class="department-faculty">
+                    <div class="faculty-card">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80" alt="Dr. Sarah Chen">
+                        <div class="faculty-info">
+                            <h4>Dr. Sarah Chen</h4>
+                            <div class="faculty-subject">Calculus & Advanced Mathematics</div>
+                            <p class="faculty-bio">Ph.D. in Mathematics from MIT. Specializes in making complex mathematical concepts accessible and engaging for students.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faculty-card">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Mr. David Martinez">
+                        <div class="faculty-info">
+                            <h4>Mr. David Martinez</h4>
+                            <div class="faculty-subject">Algebra & Geometry</div>
+                            <p class="faculty-bio">M.Ed. in Mathematics Education. Known for his creative teaching methods and ability to help struggling students succeed.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Science Department -->
+            <div class="department">
+                <div class="department-header">
+                    <h3>Science Department</h3>
+                    <p>Inspiring scientific curiosity and discovery</p>
+                </div>
+                <div class="department-faculty">
+                    <div class="faculty-card">
+                        <img src="https://images.unsplash.com/photo-1585930750544-9b4b4c4a6e07?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Ms. Maria Garcia">
+                        <div class="faculty-info">
+                            <h4>Ms. Maria Garcia</h4>
+                            <div class="faculty-subject">Chemistry & Physics</div>
+                            <p class="faculty-bio">Former NASA researcher with M.S. in Chemical Engineering. Brings real-world science experience to the classroom.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faculty-card">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Dr. Michael Johnson">
+                        <div class="faculty-info">
+                            <h4>Dr. Michael Johnson</h4>
+                            <div class="faculty-subject">Biology & Environmental Science</div>
+                            <p class="faculty-bio">Ph.D. in Marine Biology. Leads field research projects and environmental conservation initiatives.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- English Department -->
+            <div class="department">
+                <div class="department-header">
+                    <h3>English & Language Arts</h3>
+                    <p>Developing communication and critical thinking skills</p>
+                </div>
+                <div class="department-faculty">
+                    <div class="faculty-card">
+                        <img src="https://images.unsplash.com/photo-1607990281513-2c110a25bd8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Mr. Robert Kim">
+                        <div class="faculty-info">
+                            <h4>Mr. Robert Kim</h4>
+                            <div class="faculty-subject">Creative Writing & Literature</div>
+                            <p class="faculty-bio">Published author and poet. M.F.A. in Creative Writing. Inspires students to find their unique voice through writing.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faculty-card">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b436?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Ms. Jennifer Adams">
+                        <div class="faculty-info">
+                            <h4>Ms. Jennifer Adams</h4>
+                            <div class="faculty-subject">English & Debate</div>
+                            <p class="faculty-bio">M.A. in English Literature. Champion debate coach who develops students' public speaking and argumentation skills.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Arts Department -->
+            <div class="department">
+                <div class="department-header">
+                    <h3>Arts & Music</h3>
+                    <p>Nurturing creativity and artistic expression</p>
+                </div>
+                <div class="department-faculty">
+                    <div class="faculty-card">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Ms. Lisa Thompson">
+                        <div class="faculty-info">
+                            <h4>Ms. Lisa Thompson</h4>
+                            <div class="faculty-subject">Visual Arts & Design</div>
+                            <p class="faculty-bio">Professional artist and designer. M.F.A. in Fine Arts. Exhibited works in galleries nationwide.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faculty-card">
+                        <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Mr. Carlos Rodriguez">
+                        <div class="faculty-info">
+                            <h4>Mr. Carlos Rodriguez</h4>
+                            <div class="faculty-subject">Music & Orchestra</div>
+                            <p class="faculty-bio">Professional musician and composer. M.M. in Music Performance. Leads award-winning school orchestra.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Physical Education -->
+            <div class="department">
+                <div class="department-header">
+                    <h3>Physical Education & Athletics</h3>
+                    <p>Promoting health, fitness, and teamwork</p>
+                </div>
+                <div class="department-faculty">
+                    <div class="faculty-card">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Coach Amanda Foster">
+                        <div class="faculty-info">
+                            <h4>Coach Amanda Foster</h4>
+                            <div class="faculty-subject">Physical Education & Soccer</div>
+                            <p class="faculty-bio">Former Olympic athlete. B.S. in Kinesiology. Champions physical fitness and competitive excellence.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faculty-card">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1180&q=80" alt="Coach Ryan Miller">
+                        <div class="faculty-info">
+                            <h4>Coach Ryan Miller</h4>
+                            <div class="faculty-subject">Basketball & Athletic Training</div>
+                            <p class="faculty-bio">Former professional athlete. M.S. in Sports Medicine. Focuses on injury prevention and athletic performance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Our Team -->
+    <section class="join-team-section">
+        <div class="container">
+            <div class="join-content">
+                <h2>Join Our Team</h2>
+                <p>We're always looking for passionate educators who share our commitment to excellence and student success. Become part of a community that values innovation, collaboration, and lifelong learning.</p>
+                
+                <div class="join-stats">
+                    <div class="join-stat">
+                        <h3>25+</h3>
+                        <p>Years Average Experience</p>
+                    </div>
+                    <div class="join-stat">
+                        <h3>95%</h3>
+                        <p>Faculty Retention Rate</p>
+                    </div>
+                    <div class="join-stat">
+                        <h3>100%</h3>
+                        <p>Advanced Degrees</p>
+                    </div>
+                    <div class="join-stat">
+                        <h3>$75K</h3>
+                        <p>Starting Salary</p>
+                    </div>
+                </div>
+                
+                <div class="program-cta">
+                    <a href="contact.html" class="btn-primary">View Open Positions</a>
+                    <a href="contact.html" class="btn-secondary">Submit Resume</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Alpine High School</h3>
+                    <p>Where excellence meets opportunity through exceptional education.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="programs.html">Programs</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="faculty.html">Faculty</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Programs</h4>
+                    <ul>
+                        <li><a href="programs.html">Elementary</a></li>
+                        <li><a href="programs.html">Middle School</a></li>
+                        <li><a href="programs.html">High School</a></li>
+                        <li><a href="programs.html">Summer Programs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li>📍 123 Education Drive</li>
+                        <li>📞 (555) 123-4567</li>
+                        <li>✉️ info@eduverse.edu</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Alpine High School. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

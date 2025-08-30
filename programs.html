@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programs - Alpine High School</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .page-hero {
+            padding: 150px 0 100px;
+            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .page-hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .page-hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .program-detail {
+            padding: 100px 0;
+        }
+        
+        .program-detail:nth-child(even) {
+            background: #f8fafc;
+        }
+        
+        .program-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .program-text h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+        
+        .program-text .age-range {
+            color: #2563eb;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .program-text p {
+            color: #64748b;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+        
+        .program-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        
+        .program-features li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: #475569;
+        }
+        
+        .program-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .program-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .program-image {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .program-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        
+        .curriculum-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .curriculum-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .curriculum-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid #2563eb;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .curriculum-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .curriculum-card h3 {
+            color: #1e293b;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .curriculum-card ul {
+            list-style: none;
+            color: #64748b;
+        }
+        
+        .curriculum-card li {
+            padding: 0.25rem 0;
+            position: relative;
+            padding-left: 1rem;
+        }
+        
+        .curriculum-card li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #2563eb;
+        }
+        
+        .extracurricular-section {
+            padding: 80px 0;
+            background: #f8fafc;
+        }
+        
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .activity-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .activity-icon {
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            font-size: 2.5rem;
+        }
+        
+        .activity-content {
+            padding: 1.5rem;
+        }
+        
+        .activity-content h4 {
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .activity-content p {
+            color: #64748b;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        @media (max-width: 768px) {
+            .program-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .program-text h2 {
+                font-size: 2rem;
+            }
+            
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .program-cta {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2><a href="index.html" style="color: inherit; text-decoration: none;">Alpine High School</a></h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="students.html" class="nav-link">Students</a></li>
+                <li><a href="parents.html" class="nav-link">Parents</a></li>
+                <li><a href="teachers.html" class="nav-link">Teachers</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="admissions.html" class="nav-link active">Admissions</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="admissions.html" class="cta-button">Apply Now</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Our Programs</h1>
+            <p>Comprehensive educational pathways designed to nurture growth, creativity, and academic excellence at every stage of learning.</p>
+        </div>
+    </section>
+
+    <!-- Elementary Program -->
+    <section class="program-detail">
+        <div class="container">
+            <div class="program-content">
+                <div class="program-text">
+                    <h2>Elementary Education</h2>
+                    <div class="age-range">Kindergarten - 5th Grade (Ages 5-11)</div>
+                    <p>Our elementary program provides a nurturing foundation where young learners develop essential skills in a creative, engaging environment. We focus on building strong academic fundamentals while fostering curiosity, creativity, and a love of learning.</p>
+                    
+                    <ul class="program-features">
+                        <li>Small class sizes (max 15 students per class)</li>
+                        <li>Integrated STEAM curriculum</li>
+                        <li>Personalized learning approaches</li>
+                        <li>Character development programs</li>
+                        <li>Daily physical activity and wellness</li>
+                        <li>Art and music integration</li>
+                        <li>Reading specialists and intervention support</li>
+                    </ul>
+                    
+                    <div class="program-cta">
+                        <a href="contact.html" class="btn-primary">Learn More</a>
+                        <a href="contact.html" class="btn-secondary">Schedule Visit</a>
+                    </div>
+                </div>
+                <div class="program-image">
+                    <img src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80" alt="Elementary students learning">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Middle School Program -->
+    <section class="program-detail">
+        <div class="container">
+            <div class="program-content">
+                <div class="program-image">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2264&q=80" alt="Middle school students in science lab">
+                </div>
+                <div class="program-text">
+                    <h2>Middle School</h2>
+                    <div class="age-range">6th - 8th Grade (Ages 11-14)</div>
+                    <p>Our middle school program bridges elementary and high school with challenging academics, hands-on learning, and comprehensive support for this crucial developmental stage. Students explore their interests while building critical thinking and leadership skills.</p>
+                    
+                    <ul class="program-features">
+                        <li>Project-based learning approach</li>
+                        <li>Advanced STEM laboratories</li>
+                        <li>Foreign language programs (Spanish, French)</li>
+                        <li>Leadership and service learning</li>
+                        <li>Comprehensive arts program</li>
+                        <li>Academic and social-emotional counseling</li>
+                        <li>Competitive sports and clubs</li>
+                    </ul>
+                    
+                    <div class="program-cta">
+                        <a href="contact.html" class="btn-primary">Learn More</a>
+                        <a href="contact.html" class="btn-secondary">Schedule Visit</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- High School Program -->
+    <section class="program-detail">
+        <div class="container">
+            <div class="program-content">
+                <div class="program-text">
+                    <h2>High School</h2>
+                    <div class="age-range">9th - 12th Grade (Ages 14-18)</div>
+                    <p>Our high school program prepares students for college and careers through rigorous academics, real-world experience, and comprehensive college counseling. With Advanced Placement courses and innovative programs, we ensure every graduate is future-ready.</p>
+                    
+                    <ul class="program-features">
+                        <li>25+ Advanced Placement (AP) courses</li>
+                        <li>Dual enrollment college credit options</li>
+                        <li>Internship and career exploration programs</li>
+                        <li>Comprehensive college counseling</li>
+                        <li>Research and innovation projects</li>
+                        <li>Student government and leadership opportunities</li>
+                        <li>Varsity athletics and championship teams</li>
+                    </ul>
+                    
+                    <div class="program-cta">
+                        <a href="contact.html" class="btn-primary">Learn More</a>
+                        <a href="contact.html" class="btn-secondary">Schedule Visit</a>
+                    </div>
+                </div>
+                <div class="program-image">
+                    <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80" alt="High school students in graduation caps">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum Overview -->
+    <section class="curriculum-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Curriculum</h2>
+                <p>Comprehensive academic programs designed for 21st-century learning</p>
+            </div>
+            <div class="curriculum-grid">
+                <div class="curriculum-card">
+                    <h3>🔬 STEM Education</h3>
+                    <ul>
+                        <li>Advanced Mathematics</li>
+                        <li>Computer Science & Coding</li>
+                        <li>Engineering Design</li>
+                        <li>Robotics & AI</li>
+                        <li>Environmental Science</li>
+                    </ul>
+                </div>
+                
+                <div class="curriculum-card">
+                    <h3>📚 Language Arts</h3>
+                    <ul>
+                        <li>Creative Writing</li>
+                        <li>Literature Analysis</li>
+                        <li>Public Speaking</li>
+                        <li>Media Literacy</li>
+                        <li>Research Methods</li>
+                    </ul>
+                </div>
+                
+                <div class="curriculum-card">
+                    <h3>🌍 Social Studies</h3>
+                    <ul>
+                        <li>World History</li>
+                        <li>Civics & Government</li>
+                        <li>Economics</li>
+                        <li>Geography</li>
+                        <li>Cultural Studies</li>
+                    </ul>
+                </div>
+                
+                <div class="curriculum-card">
+                    <h3>🎨 Arts & Creativity</h3>
+                    <ul>
+                        <li>Visual Arts</li>
+                        <li>Music Performance</li>
+                        <li>Theater & Drama</li>
+                        <li>Digital Media</li>
+                        <li>Creative Design</li>
+                    </ul>
+                </div>
+                
+                <div class="curriculum-card">
+                    <h3>🌐 World Languages</h3>
+                    <ul>
+                        <li>Spanish (All Levels)</li>
+                        <li>French (All Levels)</li>
+                        <li>Mandarin Chinese</li>
+                        <li>Latin</li>
+                        <li>Cultural Immersion</li>
+                    </ul>
+                </div>
+                
+                <div class="curriculum-card">
+                    <h3>💪 Health & Wellness</h3>
+                    <ul>
+                        <li>Physical Education</li>
+                        <li>Health Sciences</li>
+                        <li>Nutrition Education</li>
+                        <li>Mental Health Awareness</li>
+                        <li>Outdoor Education</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Extracurricular Activities -->
+    <section class="extracurricular-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Beyond the Classroom</h2>
+                <p>50+ activities and clubs to explore passions and develop leadership</p>
+            </div>
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <div class="activity-icon">🏆</div>
+                    <div class="activity-content">
+                        <h4>Competitive Sports</h4>
+                        <p>Varsity and JV teams in basketball, soccer, tennis, swimming, track & field, and more.</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="activity-icon">🎭</div>
+                    <div class="activity-content">
+                        <h4>Performing Arts</h4>
+                        <p>Theater productions, choir, orchestra, jazz band, and annual talent showcases.</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="activity-icon">🤖</div>
+                    <div class="activity-content">
+                        <h4>Robotics Team</h4>
+                        <p>Award-winning robotics program competing in regional and national competitions.</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="activity-icon">💬</div>
+                    <div class="activity-content">
+                        <h4>Debate Club</h4>
+                        <p>Developing critical thinking and public speaking through competitive debate tournaments.</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="activity-icon">🌱</div>
+                    <div class="activity-content">
+                        <h4>Environmental Club</h4>
+                        <p>Sustainability projects, environmental awareness, and campus green initiatives.</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="activity-icon">📰</div>
+                    <div class="activity-content">
+                        <h4>Student Media</h4>
+                        <p>School newspaper, yearbook, podcast, and digital media production teams.</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="activity-icon">🎲</div>
+                    <div class="activity-content">
+                        <h4>Academic Teams</h4>
+                        <p>Math Olympiad, Science Bowl, Model UN, and Quiz Bowl competitive teams.</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="activity-icon">❤️</div>
+                    <div class="activity-content">
+                        <h4>Service Learning</h4>
+                        <p>Community service projects, volunteer opportunities, and social impact initiatives.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Alpine High School</h3>
+                    <p>Where excellence meets opportunity through exceptional education.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="programs.html">Programs</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="faculty.html">Faculty</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Programs</h4>
+                    <ul>
+                        <li><a href="programs.html">Elementary</a></li>
+                        <li><a href="programs.html">Middle School</a></li>
+                        <li><a href="programs.html">High School</a></li>
+                        <li><a href="programs.html">Summer Programs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li>📍 123 Education Drive</li>
+                        <li>📞 (555) 123-4567</li>
+                        <li>✉️ info@eduverse.edu</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Alpine High School. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

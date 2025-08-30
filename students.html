@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students - Alpine High School</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .page-hero {
+            padding: 150px 0 100px;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .page-hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .page-hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .quick-links {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .link-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .link-card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.15);
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .link-icon {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .link-card h3 {
+            font-size: 1.5rem;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+        
+        .link-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+        
+        .student-life {
+            padding: 100px 0;
+            background: #f8fafc;
+        }
+        
+        .life-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+        
+        .life-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .life-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .life-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .life-content {
+            padding: 2rem;
+        }
+        
+        .life-content h3 {
+            font-size: 1.8rem;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+        
+        .life-content p {
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .life-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        
+        .life-features li {
+            padding: 0.5rem 0;
+            color: #475569;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .life-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+        
+        .resources-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .resource-card {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border-left: 4px solid #3b82f6;
+            transition: all 0.3s ease;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+        
+        .resource-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .resource-card h3 {
+            color: #1e293b;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .resource-card p {
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .resource-link {
+            background: #3b82f6;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .resource-link:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+        
+        .clubs-activities {
+            padding: 100px 0;
+            background: #f8fafc;
+        }
+        
+        .clubs-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .tab-button {
+            background: white;
+            border: 2px solid #e2e8f0;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .tab-button.active {
+            background: #3b82f6;
+            border-color: #3b82f6;
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .clubs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .club-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .club-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .club-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .club-icon {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .club-card h4 {
+            color: #1e293b;
+            font-size: 1.2rem;
+            margin: 0;
+        }
+        
+        .club-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+        
+        .achievements-section {
+            padding: 100px 0;
+            background: #1e293b;
+            color: white;
+        }
+        
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .achievement-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .achievement-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #3b82f6;
+            margin-bottom: 0.5rem;
+        }
+        
+        .achievement-text {
+            color: #cbd5e1;
+        }
+        
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .links-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .life-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .clubs-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2><a href="index.html" style="color: inherit; text-decoration: none;">Alpine High School</a></h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="students.html" class="nav-link active">Students</a></li>
+                <li><a href="parents.html" class="nav-link">Parents</a></li>
+                <li><a href="teachers.html" class="nav-link">Teachers</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="admissions.html" class="nav-link">Admissions</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="admissions.html" class="cta-button">Apply Now</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Student Life at Alpine</h1>
+            <p>Discover everything you need to thrive as an Alpine High School student - from academics to activities, resources to opportunities.</p>
+        </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="quick-links">
+        <div class="container">
+            <div class="section-header">
+                <h2>Student Quick Links</h2>
+                <p>Access the most important student resources and information</p>
+            </div>
+            <div class="links-grid">
+                <a href="#" class="link-card">
+                    <div class="link-icon">📚</div>
+                    <h3>Student Portal</h3>
+                    <p>Access grades, assignments, schedules, and important announcements.</p>
+                </a>
+                
+                <a href="#" class="link-card">
+                    <div class="link-icon">🍽️</div>
+                    <h3>Lunch Menu</h3>
+                    <p>View daily menus, nutritional information, and manage meal plans.</p>
+                </a>
+                
+                <a href="#" class="link-card">
+                    <div class="link-icon">📅</div>
+                    <h3>School Calendar</h3>
+                    <p>Important dates, events, holidays, and academic deadlines.</p>
+                </a>
+                
+                <a href="#" class="link-card">
+                    <div class="link-icon">📖</div>
+                    <h3>Library Resources</h3>
+                    <p>Digital library, research databases, and study materials.</p>
+                </a>
+                
+                <a href="#" class="link-card">
+                    <div class="link-icon">💡</div>
+                    <h3>Academic Support</h3>
+                    <p>Tutoring services, study groups, and learning resources.</p>
+                </a>
+                
+                <a href="#" class="link-card">
+                    <div class="link-icon">🎓</div>
+                    <h3>College Counseling</h3>
+                    <p>College prep, application support, and scholarship information.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Life -->
+    <section class="student-life">
+        <div class="container">
+            <div class="section-header">
+                <h2>Life at Alpine High School</h2>
+                <p>More than just academics - discover the full Alpine experience</p>
+            </div>
+            <div class="life-grid">
+                <div class="life-card">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80" alt="Academic Excellence">
+                    <div class="life-content">
+                        <h3>Academic Excellence</h3>
+                        <p>Challenge yourself with our rigorous curriculum, Advanced Placement courses, and innovative learning opportunities designed to prepare you for college and beyond.</p>
+                        <ul class="life-features">
+                            <li>25+ AP courses available</li>
+                            <li>Small class sizes (avg. 18 students)</li>
+                            <li>Personalized academic planning</li>
+                            <li>College credit opportunities</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="life-card">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Athletics & Sports">
+                    <div class="life-content">
+                        <h3>Athletics & Sports</h3>
+                        <p>Join our championship teams and discover the power of teamwork, dedication, and school spirit through our comprehensive athletic programs.</p>
+                        <ul class="life-features">
+                            <li>15+ varsity sports teams</li>
+                            <li>State championship winners</li>
+                            <li>Modern fitness facilities</li>
+                            <li>JV and freshmen teams</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="life-card">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Arts & Creativity">
+                    <div class="life-content">
+                        <h3>Arts & Creativity</h3>
+                        <p>Express yourself through our award-winning arts programs, from visual arts and music to theater and digital media production.</p>
+                        <ul class="life-features">
+                            <li>Award-winning drama program</li>
+                            <li>Concert band & jazz ensemble</li>
+                            <li>Visual arts studios</li>
+                            <li>Digital media lab</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Resources -->
+    <section class="resources-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Student Resources</h2>
+                <p>Everything you need to succeed at Alpine High School</p>
+            </div>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">🏥</div>
+                    <h3>Health & Wellness</h3>
+                    <p>Access to school nurse, mental health counselors, and wellness programs.</p>
+                    <a href="#" class="resource-link">Learn More</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">🚌</div>
+                    <h3>Transportation</h3>
+                    <p>Bus routes, schedules, and parking information for students and families.</p>
+                    <a href="#" class="resource-link">View Routes</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">💻</div>
+                    <h3>Technology</h3>
+                    <p>1:1 device program, Wi-Fi access, and digital learning platforms.</p>
+                    <a href="#" class="resource-link">Tech Support</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">📋</div>
+                    <h3>Student Handbook</h3>
+                    <p>Policies, procedures, and important information for students and parents.</p>
+                    <a href="#" class="resource-link">Download PDF</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">🆔</div>
+                    <h3>ID Cards & Parking</h3>
+                    <p>Student ID cards, parking permits, and campus security information.</p>
+                    <a href="#" class="resource-link">Get Info</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">📞</div>
+                    <h3>Emergency Contacts</h3>
+                    <p>Important phone numbers and emergency procedures for students.</p>
+                    <a href="#" class="resource-link">View List</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clubs & Activities -->
+    <section class="clubs-activities">
+        <div class="container">
+            <div class="section-header">
+                <h2>Clubs & Activities</h2>
+                <p>Over 50 clubs and organizations to explore your interests and develop leadership skills</p>
+            </div>
+            
+            <div class="clubs-tabs">
+                <button class="tab-button active" onclick="showTab('academic')">Academic</button>
+                <button class="tab-button" onclick="showTab('arts')">Arts & Culture</button>
+                <button class="tab-button" onclick="showTab('service')">Service & Leadership</button>
+                <button class="tab-button" onclick="showTab('special')">Special Interest</button>
+            </div>
+            
+            <div id="academic" class="tab-content active">
+                <div class="clubs-grid">
+                    <div class="club-card">
+                        <div class="club-header">
+                            <span class="club-icon">🏆</span>
+                            <h4>Academic Decathlon</h4>
+                        </div>
+                        <p>Compete in academic competitions across multiple subjects including literature, math, science, and current events.</p>
+                    </div>
+                    
+                    <div class="club-card">
+                        <div class="club-header">
+                            <span class="club-icon">🔬</span>
+                            <h4>Science Olympiad</h4>
+                        </div>
+                        <p>Hands-on science competitions in biology, chemistry, physics, and engineering challenges.</p>
+                    </div>
+                    
+                    <div class="club-card">
+                        <div class="club-header">
+                            <span class="club-icon">🗣️</span>
+                            <h4>Debate Team</h4>
+                        </div>
+                        <p>Develop critical thinking and public speaking skills through competitive debate tournaments.</p>
+                    </div>
+                    
+                    <div class="club-card">
+                        <div class="club-header">
+                            <span class="club-icon">🌍</span>
+                            <h4>Model UN</h4>
+                        </div>
+                        <p>Simulate United Nations proceedings and debate global issues with students worldwide.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="arts" class="tab-content">
+                <div class="clubs-grid">
+                    <div class="club-card">
+                        <div class="club-header">
+                            <span class="club-icon">🎭</span>
+                            <h4>Drama Club</h4>
+                        </div>
+                        <p>Participate in school productions, develop acting skills, and explore theatrical arts.</p>
+                    </div>
+                    
+                    <div class="club-card">
+                        <div class="club-header">
+                            <span class="club-icon">🎵</span>
+                            <h4>Music Ensembles</h4>
+                        </div>
+                        <p>Join choir, band, orchestra, or jazz ensemble to showcase your musical talents.</p>
+                    </div>
+                    
+                    <div class="club-card">
+                        <div class="club-header">
+                            <span class="club-icon">🎨</span>
+                            <h4>Art Club</h4>
+                        </div>
+                        <p>Explore various art mediums, participate in exhibitions, and develop artistic skills.</p>
+                    </div>
+                    
+                    <div class="club-card">
+                        <div class="club-header">
+                            <span class="club-icon">📸</span>
+                            <h4>Photography Club</h4>
+                        </div>
+                        <p>Learn photography techniques, digital editing, and showcase work in school publications.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="service" class="tab-content">
+                <div class="clubs-grid">
+                    <div class="club-card">
+                        <div class="club-header">
+                            <span class="club-icon">👥</span>
+                            <h4>Student Government</h4>
+                        </div>
+                        <p>Lead school initiatives, represent student voice, and organize school events and activities.</p>
+                    </div>
+                    
+                    <div class="club-card">
+                        <div class="club-header">
+                            <span class="club-icon">🤝</span>
+                            <h4>National Honor Society</h4>
+                        </div>
+                        <p>Recognition for academic excellence, leadership, service, and character development.</p>
+                    </div>
+                    
+                    <div class="club-card">
+                        <div class="club-header">
+                            <span class="club-icon">❤️</span>
+                            <h4>Community Service Club</h4>
+                        </div>
+                        <p>Organize volunteer activities, community outreach, and social impact projects.</p>
+                    </div>
+                    
+                    <div class="club-card">
+                        <div class="club-header">
+                            <span class="club-icon">🌱</span>
+                            <h4>Environmental Club</h4>
+                        </div>
+                        <p>Promote sustainability, organize recycling programs, and environmental awareness campaigns.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="special" class="tab-content">
+                <div class="clubs-grid">
+                    <div class="club-card">
+                        <div class="club-header">
+                            <span class="club-icon">🤖</span>
+                            <h4>Robotics Team</h4>
+                        </div>
+                        <p>Design, build, and program robots for regional and national competitions.</p>
+                    </div>
+                    
+                    <div class="club-card">
+                        <div class="club-header">
+                            <span class="club-icon">💻</span>
+                            <h4>Computer Science Club</h4>
+                        </div>
+                        <p>Learn programming, participate in coding competitions, and develop tech skills.</p>
+                    </div>
+                    
+                    <div class="club-card">
+                        <div class="club-header">
+                            <span class="club-icon">♟️</span>
+                            <h4>Chess Club</h4>
+                        </div>
+                        <p>Develop strategic thinking through chess tournaments and instruction for all skill levels.</p>
+                    </div>
+                    
+                    <div class="club-card">
+                        <div class="club-header">
+                            <span class="club-icon">🎮</span>
+                            <h4>Gaming Club</h4>
+                        </div>
+                        <p>Competitive gaming, game development, and exploring the intersection of technology and entertainment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Achievements -->
+    <section class="achievements-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 style="color: white;">Student Achievements</h2>
+                <p style="color: #cbd5e1;">Celebrating our students' outstanding accomplishments</p>
+            </div>
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <div class="achievement-number">98%</div>
+                    <div class="achievement-text">College Acceptance Rate</div>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-number">$2.3M</div>
+                    <div class="achievement-text">Scholarships Awarded</div>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-number">1,450</div>
+                    <div class="achievement-text">Average SAT Score</div>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-number">15+</div>
+                    <div class="achievement-text">National Merit Scholars</div>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-number">85%</div>
+                    <div class="achievement-text">Pass AP Exams</div>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-number">50+</div>
+                    <div class="achievement-text">Clubs & Activities</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Alpine High School</h3>
+                    <p>Where excellence meets opportunity through exceptional education.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="students.html">Students</a></li>
+                        <li><a href="parents.html">Parents</a></li>
+                        <li><a href="teachers.html">Teachers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Student Resources</h4>
+                    <ul>
+                        <li><a href="#">Student Portal</a></li>
+                        <li><a href="#">Library</a></li>
+                        <li><a href="#">Counseling</a></li>
+                        <li><a href="#">Athletics</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li>📍 123 Education Drive</li>
+                        <li>📞 (555) 123-4567</li>
+                        <li>✉️ info@alpinehigh.edu</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Alpine High School. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpine High School - Excellence in Education</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    
+    <!-- Material Design CSS -->
+    <link rel="stylesheet" href="google-material-styles.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231976d2' d='M12 3L1 9l11 6 9-4.91V17h2V9L12 3z'/%3E%3C/svg%3E">
+    
+    <meta name="description" content="Alpine High School - Where Dreams Take Flight. Discover excellence in education with innovative programs, dedicated faculty, and vibrant community.">
+    <meta name="theme-color" content="#1976d2">
+</head>
+<body>
+    <!-- Material Navigation Bar -->
+    <nav class="md-navigation-bar">
+        <div class="md-nav-container">
+            <a href="#" class="md-nav-brand">
+                <span class="material-icons-round" style="margin-right: 8px; vertical-align: middle;">school</span>
+                Alpine High School
+            </a>
+            
+            <ul class="md-nav-menu">
+                <li class="md-nav-item">
+                    <a href="#home" class="md-nav-link active">Home</a>
+                </li>
+                <li class="md-nav-item">
+                    <a href="#about" class="md-nav-link">About</a>
+                </li>
+                <li class="md-nav-item">
+                    <a href="#programs" class="md-nav-link">Programs</a>
+                </li>
+                <li class="md-nav-item">
+                    <a href="#faculty" class="md-nav-link">Faculty</a>
+                </li>
+                <li class="md-nav-item">
+                    <a href="#students" class="md-nav-link">Students</a>
+                </li>
+                <li class="md-nav-item">
+                    <a href="#contact" class="md-nav-link">Contact</a>
+                </li>
+            </ul>
+            
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <a href="#apply" class="md-button md-button-tonal">Apply Now</a>
+                <button class="md-hamburger" style="display: none;">
+                    <span class="material-icons-round">menu</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="md-hero-section">
+        <div class="md-container">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; min-height: 70vh;">
+                <div>
+                    <h1 class="md-display-large" style="background: linear-gradient(135deg, var(--md-primary), var(--md-tertiary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 24px;">
+                        Where Dreams Take Flight
+                    </h1>
+                    <p class="md-body-large" style="margin-bottom: 32px; max-width: 500px;">
+                        Discover excellence in education at Alpine High School. Our innovative programs, 
+                        dedicated faculty, and vibrant community create the perfect environment for 
+                        students to thrive and reach their full potential.
+                    </p>
+                    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                        <a href="#programs" class="md-button md-button-filled" style="gap: 8px;">
+                            <span class="material-icons-round">explore</span>
+                            Explore Programs
+                        </a>
+                        <a href="#tour" class="md-button md-button-outlined" style="gap: 8px;">
+                            <span class="material-icons-round">play_arrow</span>
+                            Virtual Tour
+                        </a>
+                    </div>
+                </div>
+                
+                <div style="position: relative;">
+                    <div class="md-card md-card-elevated" style="padding: 0; overflow: hidden; border-radius: 24px;">
+                        <div class="md-card-media" style="height: 400px; background: linear-gradient(135deg, var(--md-primary-container), var(--md-secondary-container)); position: relative;">
+                            <div style="position: absolute; inset: 20px; display: flex; flex-direction: column; justify-content: space-between;">
+                                <!-- Floating Achievement Cards -->
+                                <div class="md-card md-card-filled" style="padding: 16px; width: fit-content; margin-left: auto; animation: md-fade-in 1s 0.5s both;">
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <span class="material-icons-round" style="color: var(--md-primary);">emoji_events</span>
+                                        <div>
+                                            <div class="md-title-medium">98%</div>
+                                            <div class="md-body-small">Graduation Rate</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="md-card md-card-filled" style="padding: 16px; width: fit-content; animation: md-fade-in 1s 1s both;">
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <span class="material-icons-round" style="color: var(--md-tertiary);">groups</span>
+                                        <div>
+                                            <div class="md-title-medium">2,500+</div>
+                                            <div class="md-body-small">Active Students</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="md-card md-card-filled" style="padding: 16px; width: fit-content; margin-left: auto; animation: md-fade-in 1s 1.5s both;">
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <span class="material-icons-round" style="color: var(--md-secondary);">star</span>
+                                        <div>
+                                            <div class="md-title-medium">4.9</div>
+                                            <div class="md-body-small">Average Rating</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Stats Section -->
+    <section class="md-section" style="background-color: var(--md-surface-container-low);">
+        <div class="md-container">
+            <div class="md-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                <div class="md-card md-card-outlined" style="text-align: center; padding: 32px 24px;">
+                    <div class="md-display-small md-counter" data-target="2500" style="color: var(--md-primary); margin-bottom: 8px;">0</div>
+                    <div class="md-title-medium">Students</div>
+                    <div class="md-body-medium" style="color: var(--md-on-surface-variant);">Active Enrollment</div>
+                </div>
+                
+                <div class="md-card md-card-outlined" style="text-align: center; padding: 32px 24px;">
+                    <div class="md-display-small md-counter" data-target="150" style="color: var(--md-tertiary); margin-bottom: 8px;">0</div>
+                    <div class="md-title-medium">Faculty</div>
+                    <div class="md-body-medium" style="color: var(--md-on-surface-variant);">Expert Teachers</div>
+                </div>
+                
+                <div class="md-card md-card-outlined" style="text-align: center; padding: 32px 24px;">
+                    <div class="md-display-small" style="color: var(--md-secondary); margin-bottom: 8px;">98<span style="font-size: 0.6em;">%</span></div>
+                    <div class="md-title-medium">Graduation</div>
+                    <div class="md-body-medium" style="color: var(--md-on-surface-variant);">Success Rate</div>
+                </div>
+                
+                <div class="md-card md-card-outlined" style="text-align: center; padding: 32px 24px;">
+                    <div class="md-display-small md-counter" data-target="25" style="color: var(--md-primary); margin-bottom: 8px;">0</div>
+                    <div class="md-title-medium">Years</div>
+                    <div class="md-body-medium" style="color: var(--md-on-surface-variant);">Of Excellence</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="md-section">
+        <div class="md-container">
+            <div style="text-align: center; margin-bottom: 64px;">
+                <h2 class="md-display-medium">Academic Excellence</h2>
+                <p class="md-body-large" style="max-width: 600px; margin: 0 auto; color: var(--md-on-surface-variant);">
+                    Comprehensive programs designed to prepare students for success in college, career, and life.
+                </p>
+            </div>
+            
+            <div class="md-grid">
+                <div class="md-card md-card-elevated">
+                    <div class="md-card-media" style="background: linear-gradient(135deg, #e3f2fd, #bbdefb); color: var(--md-primary);">
+                        <span class="material-icons-round" style="font-size: 48px;">science</span>
+                    </div>
+                    <div class="md-card-content">
+                        <h3 class="md-headline-small">STEM Excellence</h3>
+                        <p class="md-body-medium" style="color: var(--md-on-surface-variant);">
+                            Cutting-edge science, technology, engineering, and mathematics programs 
+                            with state-of-the-art laboratories and equipment.
+                        </p>
+                        <div style="margin-top: 16px;">
+                            <div class="md-chip">Advanced Physics</div>
+                            <div class="md-chip">Robotics</div>
+                            <div class="md-chip">Computer Science</div>
+                        </div>
+                    </div>
+                    <div class="md-card-actions">
+                        <a href="#stem" class="md-button md-button-text">Learn More</a>
+                    </div>
+                </div>
+                
+                <div class="md-card md-card-elevated">
+                    <div class="md-card-media" style="background: linear-gradient(135deg, #fce4ec, #f8bbd9); color: var(--md-tertiary);">
+                        <span class="material-icons-round" style="font-size: 48px;">palette</span>
+                    </div>
+                    <div class="md-card-content">
+                        <h3 class="md-headline-small">Creative Arts</h3>
+                        <p class="md-body-medium" style="color: var(--md-on-surface-variant);">
+                            Comprehensive arts program including visual arts, music, theater, and digital media 
+                            to nurture creative expression.
+                        </p>
+                        <div style="margin-top: 16px;">
+                            <div class="md-chip">Digital Art</div>
+                            <div class="md-chip">Orchestra</div>
+                            <div class="md-chip">Drama Club</div>
+                        </div>
+                    </div>
+                    <div class="md-card-actions">
+                        <a href="#arts" class="md-button md-button-text">Explore Arts</a>
+                    </div>
+                </div>
+                
+                <div class="md-card md-card-elevated">
+                    <div class="md-card-media" style="background: linear-gradient(135deg, #e8f5e8, #c8e6c9); color: var(--md-secondary);">
+                        <span class="material-icons-round" style="font-size: 48px;">sports</span>
+                    </div>
+                    <div class="md-card-content">
+                        <h3 class="md-headline-small">Athletic Programs</h3>
+                        <p class="md-body-medium" style="color: var(--md-on-surface-variant);">
+                            Championship-level athletic programs promoting teamwork, discipline, 
+                            and physical fitness across multiple sports.
+                        </p>
+                        <div style="margin-top: 16px;">
+                            <div class="md-chip">Basketball</div>
+                            <div class="md-chip">Soccer</div>
+                            <div class="md-chip">Track & Field</div>
+                        </div>
+                    </div>
+                    <div class="md-card-actions">
+                        <a href="#sports" class="md-button md-button-text">View Sports</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="md-section" style="background-color: var(--md-surface-container-low);">
+        <div class="md-container">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;">
+                <div>
+                    <h2 class="md-display-small">Why Choose Alpine High School?</h2>
+                    <p class="md-body-large" style="margin-bottom: 32px; color: var(--md-on-surface-variant);">
+                        We provide an exceptional educational experience that prepares students 
+                        for success in an ever-changing world.
+                    </p>
+                    
+                    <div class="md-list">
+                        <div class="md-list-item">
+                            <span class="material-icons-round md-list-item-icon" style="color: var(--md-primary);">verified</span>
+                            <div class="md-list-item-content">
+                                <div class="md-list-item-headline">Accredited Excellence</div>
+                                <div class="md-list-item-supporting">Fully accredited with highest state ratings</div>
+                            </div>
+                        </div>
+                        
+                        <div class="md-list-item">
+                            <span class="material-icons-round md-list-item-icon" style="color: var(--md-secondary);">group</span>
+                            <div class="md-list-item-content">
+                                <div class="md-list-item-headline">Small Class Sizes</div>
+                                <div class="md-list-item-supporting">Average class size of 18 students for personalized attention</div>
+                            </div>
+                        </div>
+                        
+                        <div class="md-list-item">
+                            <span class="material-icons-round md-list-item-icon" style="color: var(--md-tertiary);">psychology</span>
+                            <div class="md-list-item-content">
+                                <div class="md-list-item-headline">Mental Health Support</div>
+                                <div class="md-list-item-supporting">Comprehensive counseling and wellness programs</div>
+                            </div>
+                        </div>
+                        
+                        <div class="md-list-item">
+                            <span class="material-icons-round md-list-item-icon" style="color: var(--md-primary);">school</span>
+                            <div class="md-list-item-content">
+                                <div class="md-list-item-headline">College Preparation</div>
+                                <div class="md-list-item-supporting">Advanced placement courses and college counseling</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="md-card md-card-elevated" style="padding: 32px; text-align: center;">
+                        <span class="material-icons-round" style="font-size: 64px; color: var(--md-primary); margin-bottom: 24px;">star</span>
+                        <h3 class="md-headline-medium">Award-Winning Education</h3>
+                        <p class="md-body-medium" style="color: var(--md-on-surface-variant); margin-bottom: 24px;">
+                            Recognized nationally for academic excellence, innovation in teaching, 
+                            and student achievement across all program areas.
+                        </p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;">
+                            <div class="md-chip">National Blue Ribbon</div>
+                            <div class="md-chip">STEM Excellence</div>
+                            <div class="md-chip">Arts Recognition</div>
+                            <div class="md-chip">Athletic Champions</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="md-section">
+        <div class="md-container">
+            <div style="text-align: center; margin-bottom: 64px;">
+                <h2 class="md-display-medium">What Our Community Says</h2>
+                <p class="md-body-large" style="color: var(--md-on-surface-variant);">
+                    Hear from students, parents, and alumni about their Alpine High experience.
+                </p>
+            </div>
+            
+            <div class="md-grid">
+                <div class="md-card md-card-outlined">
+                    <div class="md-card-content">
+                        <div style="display: flex; align-items: center; margin-bottom: 16px;">
+                            <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--md-primary-container); display: flex; align-items: center; justify-content: center; margin-right: 16px;">
+                                <span class="material-icons-round" style="color: var(--md-on-primary-container);">person</span>
+                            </div>
+                            <div>
+                                <div class="md-title-medium">Sarah Johnson</div>
+                                <div class="md-body-medium" style="color: var(--md-on-surface-variant);">Parent</div>
+                            </div>
+                        </div>
+                        <p class="md-body-medium" style="color: var(--md-on-surface-variant);">
+                            "Alpine High School has exceeded our expectations. The teachers are passionate, 
+                            the programs are comprehensive, and my daughter has thrived in this environment."
+                        </p>
+                        <div style="margin-top: 16px; display: flex; color: var(--md-primary);">
+                            <span class="material-icons-round">star</span>
+                            <span class="material-icons-round">star</span>
+                            <span class="material-icons-round">star</span>
+                            <span class="material-icons-round">star</span>
+                            <span class="material-icons-round">star</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md-card md-card-outlined">
+                    <div class="md-card-content">
+                        <div style="display: flex; align-items: center; margin-bottom: 16px;">
+                            <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--md-secondary-container); display: flex; align-items: center; justify-content: center; margin-right: 16px;">
+                                <span class="material-icons-round" style="color: var(--md-on-secondary-container);">school</span>
+                            </div>
+                            <div>
+                                <div class="md-title-medium">Marcus Chen</div>
+                                <div class="md-body-medium" style="color: var(--md-on-surface-variant);">Senior Student</div>
+                            </div>
+                        </div>
+                        <p class="md-body-medium" style="color: var(--md-on-surface-variant);">
+                            "The robotics program here is incredible! I've learned so much and made 
+                            lifelong friends. Alpine High prepared me perfectly for engineering college."
+                        </p>
+                        <div style="margin-top: 16px; display: flex; color: var(--md-primary);">
+                            <span class="material-icons-round">star</span>
+                            <span class="material-icons-round">star</span>
+                            <span class="material-icons-round">star</span>
+                            <span class="material-icons-round">star</span>
+                            <span class="material-icons-round">star</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md-card md-card-outlined">
+                    <div class="md-card-content">
+                        <div style="display: flex; align-items: center; margin-bottom: 16px;">
+                            <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--md-tertiary-container); display: flex; align-items: center; justify-content: center; margin-right: 16px;">
+                                <span class="material-icons-round" style="color: var(--md-on-tertiary-container);">work</span>
+                            </div>
+                            <div>
+                                <div class="md-title-medium">Emily Rodriguez</div>
+                                <div class="md-body-medium" style="color: var(--md-on-surface-variant);">Alumni, Class of 2023</div>
+                            </div>
+                        </div>
+                        <p class="md-body-medium" style="color: var(--md-on-surface-variant);">
+                            "Alpine High gave me the foundation I needed to succeed at Stanford. 
+                            The academic rigor and supportive community made all the difference."
+                        </p>
+                        <div style="margin-top: 16px; display: flex; color: var(--md-primary);">
+                            <span class="material-icons-round">star</span>
+                            <span class="material-icons-round">star</span>
+                            <span class="material-icons-round">star</span>
+                            <span class="material-icons-round">star</span>
+                            <span class="material-icons-round">star</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="md-section" style="background: linear-gradient(135deg, var(--md-primary-container), var(--md-secondary-container));">
+        <div class="md-container" style="text-align: center;">
+            <h2 class="md-display-small">Ready to Join Alpine High School?</h2>
+            <p class="md-body-large" style="margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto; color: var(--md-on-surface-variant);">
+                Take the first step towards an exceptional educational journey. 
+                Apply now or schedule a campus visit to see what makes us special.
+            </p>
+            <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                <a href="#apply" class="md-button md-button-filled" style="gap: 8px;">
+                    <span class="material-icons-round">send</span>
+                    Apply Now
+                </a>
+                <a href="#visit" class="md-button md-button-outlined" style="gap: 8px;">
+                    <span class="material-icons-round">calendar_today</span>
+                    Schedule Visit
+                </a>
+                <a href="#contact" class="md-button md-button-text" style="gap: 8px;">
+                    <span class="material-icons-round">contact_support</span>
+                    Contact Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="md-section" style="background-color: var(--md-surface-container-highest);">
+        <div class="md-container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 48px; margin-bottom: 48px;">
+                <div>
+                    <div style="display: flex; align-items: center; margin-bottom: 16px;">
+                        <span class="material-icons-round" style="margin-right: 8px; color: var(--md-primary);">school</span>
+                        <span class="md-title-large">Alpine High School</span>
+                    </div>
+                    <p class="md-body-medium" style="color: var(--md-on-surface-variant); margin-bottom: 24px;">
+                        Inspiring excellence, fostering growth, and building tomorrow's leaders through 
+                        innovative education and vibrant community.
+                    </p>
+                    <div style="display: flex; gap: 8px;">
+                        <a href="#" class="md-button md-button-text" style="min-width: auto; padding: 8px;">
+                            <span class="material-icons-round">facebook</span>
+                        </a>
+                        <a href="#" class="md-button md-button-text" style="min-width: auto; padding: 8px;">
+                            <span class="material-icons-round">twitter</span>
+                        </a>
+                        <a href="#" class="md-button md-button-text" style="min-width: auto; padding: 8px;">
+                            <span class="material-icons-round">instagram</span>
+                        </a>
+                        <a href="#" class="md-button md-button-text" style="min-width: auto; padding: 8px;">
+                            <span class="material-icons-round">youtube_activity</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="md-title-medium" style="margin-bottom: 16px;">Quick Links</h4>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <a href="#about" class="md-button md-button-text" style="justify-content: flex-start;">About Us</a>
+                        <a href="#programs" class="md-button md-button-text" style="justify-content: flex-start;">Academic Programs</a>
+                        <a href="#admissions" class="md-button md-button-text" style="justify-content: flex-start;">Admissions</a>
+                        <a href="#faculty" class="md-button md-button-text" style="justify-content: flex-start;">Faculty & Staff</a>
+                        <a href="#events" class="md-button md-button-text" style="justify-content: flex-start;">Events</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="md-title-medium" style="margin-bottom: 16px;">Resources</h4>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <a href="#student-portal" class="md-button md-button-text" style="justify-content: flex-start;">Student Portal</a>
+                        <a href="#parent-resources" class="md-button md-button-text" style="justify-content: flex-start;">Parent Resources</a>
+                        <a href="#library" class="md-button md-button-text" style="justify-content: flex-start;">Library</a>
+                        <a href="#calendar" class="md-button md-button-text" style="justify-content: flex-start;">Academic Calendar</a>
+                        <a href="#support" class="md-button md-button-text" style="justify-content: flex-start;">Student Support</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="md-title-medium" style="margin-bottom: 16px;">Contact Info</h4>
+                    <div class="md-list" style="padding: 0;">
+                        <div class="md-list-item" style="padding: 8px 0;">
+                            <span class="material-icons-round md-list-item-icon">location_on</span>
+                            <div class="md-list-item-content">
+                                <div class="md-body-medium">123 Alpine Drive, Mountain View, CA 94041</div>
+                            </div>
+                        </div>
+                        <div class="md-list-item" style="padding: 8px 0;">
+                            <span class="material-icons-round md-list-item-icon">phone</span>
+                            <div class="md-list-item-content">
+                                <div class="md-body-medium">(555) 123-4567</div>
+                            </div>
+                        </div>
+                        <div class="md-list-item" style="padding: 8px 0;">
+                            <span class="material-icons-round md-list-item-icon">email</span>
+                            <div class="md-list-item-content">
+                                <div class="md-body-medium">info@alpinehigh.edu</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <hr style="border: none; height: 1px; background-color: var(--md-outline-variant); margin: 0 0 24px 0;">
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+                <p class="md-body-medium" style="color: var(--md-on-surface-variant); margin: 0;">
+                    &copy; 2025 Alpine High School. All rights reserved.
+                </p>
+                <div style="display: flex; gap: 16px;">
+                    <a href="#privacy" class="md-body-medium" style="color: var(--md-on-surface-variant); text-decoration: none;">Privacy Policy</a>
+                    <a href="#terms" class="md-body-medium" style="color: var(--md-on-surface-variant); text-decoration: none;">Terms of Service</a>
+                    <a href="#accessibility" class="md-body-medium" style="color: var(--md-on-surface-variant); text-decoration: none;">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FAB for Quick Actions -->
+    <button class="md-fab" style="position: fixed; bottom: 24px; right: 24px; z-index: 100;" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <span class="material-icons-round">keyboard_arrow_up</span>
+    </button>
+
+    <!-- Material Design JavaScript -->
+    <script src="google-material-script.js"></script>
+</body>
+</html>

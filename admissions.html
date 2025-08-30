@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admissions - Alpine High School</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .page-hero {
+            padding: 150px 0 100px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .page-hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .page-hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .admission-process {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minMax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .step-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border-top: 5px solid #8b5cf6;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .step-number {
+            background: #8b5cf6;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .step-card h3 {
+            color: #1e293b;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+        
+        .step-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+        
+        .requirements-section {
+            padding: 100px 0;
+            background: #f8fafc;
+        }
+        
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+        
+        .req-content h2 {
+            font-size: 2.5rem;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+        }
+        
+        .req-categories {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .req-category {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .req-category h3 {
+            color: #8b5cf6;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .req-icon {
+            font-size: 1.2rem;
+        }
+        
+        .req-list {
+            list-style: none;
+            color: #64748b;
+        }
+        
+        .req-list li {
+            padding: 0.5rem 0;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .req-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #8b5cf6;
+            font-weight: bold;
+        }
+        
+        .req-checklist {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .checklist-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .checklist-header h3 {
+            color: #1e293b;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .checklist-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .checklist-item:hover {
+            background: #e2e8f0;
+        }
+        
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #8b5cf6;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .checklist-text {
+            color: #475569;
+            font-weight: 500;
+        }
+        
+        .application-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .app-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .app-content h2 {
+            font-size: 2.5rem;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+        }
+        
+        .app-content p {
+            color: #64748b;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+        
+        .app-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .app-form {
+            background: #f8fafc;
+            padding: 3rem;
+            border-radius: 16px;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .form-header h3 {
+            color: #1e293b;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-header p {
+            color: #64748b;
+        }
+        
+        .deadlines-section {
+            padding: 100px 0;
+            background: #8b5cf6;
+            color: white;
+        }
+        
+        .deadlines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minMax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .deadline-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .deadline-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .deadline-date {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #fbbf24;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .deadline-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .deadline-description {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+        }
+        
+        .financial-aid {
+            padding: 100px 0;
+            background: #f8fafc;
+        }
+        
+        .aid-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minMax(350px, 1fr));
+            gap: 3rem;
+        }
+        
+        .aid-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #8b5cf6;
+            transition: all 0.3s ease;
+        }
+        
+        .aid-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .aid-card h3 {
+            color: #1e293b;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .aid-card p {
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .aid-amount {
+            background: #8b5cf6;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-admissions {
+            padding: 100px 0;
+            background: #1e293b;
+            color: white;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        
+        .contact-info h2 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 2.5rem;
+        }
+        
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .contact-icon {
+            background: #8b5cf6;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .contact-details h4 {
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-details p {
+            color: #cbd5e1;
+            margin: 0;
+        }
+        
+        .visit-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            border-radius: 16px;
+        }
+        
+        .visit-info h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .visit-info p {
+            color: #cbd5e1;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+        
+        .visit-times {
+            list-style: none;
+        }
+        
+        .visit-times li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            color: #cbd5e1;
+        }
+        
+        .visit-times li:last-child {
+            border-bottom: none;
+        }
+        
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .requirements-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .app-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2><a href="index.html" style="color: inherit; text-decoration: none;">Alpine High School</a></h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="students.html" class="nav-link">Students</a></li>
+                <li><a href="parents.html" class="nav-link">Parents</a></li>
+                <li><a href="teachers.html" class="nav-link">Teachers</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="admissions.html" class="nav-link active">Admissions</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="#application" class="cta-button">Apply Now</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Join Alpine High School</h1>
+            <p>Take the first step toward an exceptional educational experience. Learn about our admission process, requirements, and how to become part of our vibrant community.</p>
+        </div>
+    </section>
+
+    <!-- Admission Process -->
+    <section class="admission-process">
+        <div class="container">
+            <div class="section-header">
+                <h2>Admission Process</h2>
+                <p>Simple steps to join our Alpine community</p>
+            </div>
+            <div class="process-steps">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Submit Application</h3>
+                    <p>Complete our online application form with all required information and supporting documents.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Academic Review</h3>
+                    <p>Our admissions team reviews transcripts, standardized test scores, and academic records.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Student Interview</h3>
+                    <p>Meet with our counselors to discuss goals, interests, and how Alpine can support your success.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Campus Visit</h3>
+                    <p>Tour our facilities, meet teachers, and get a feel for daily life at Alpine High School.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">5</div>
+                    <h3>Admission Decision</h3>
+                    <p>Receive your admission decision and begin planning for your Alpine High School experience.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">6</div>
+                    <h3>Enrollment</h3>
+                    <p>Complete enrollment paperwork, register for courses, and prepare for your first day.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Requirements -->
+    <section class="requirements-section">
+        <div class="container">
+            <div class="requirements-grid">
+                <div class="req-content">
+                    <h2>Admission Requirements</h2>
+                    <p style="color: #64748b; margin-bottom: 2rem; font-size: 1.1rem;">We welcome students who demonstrate academic potential, character, and a commitment to learning and growth.</p>
+                    
+                    <div class="req-categories">
+                        <div class="req-category">
+                            <h3><span class="req-icon">📚</span>Academic Requirements</h3>
+                            <ul class="req-list">
+                                <li>Completed application form</li>
+                                <li>Official transcripts from previous schools</li>
+                                <li>Standardized test scores (PSAT, SAT, or equivalent)</li>
+                                <li>Two academic recommendations</li>
+                                <li>Personal statement or essay</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="req-category">
+                            <h3><span class="req-icon">🏥</span>Health & Safety</h3>
+                            <ul class="req-list">
+                                <li>Completed immunization records</li>
+                                <li>Physical examination form</li>
+                                <li>Emergency contact information</li>
+                                <li>Medical history and allergies</li>
+                                <li>Insurance information</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="req-category">
+                            <h3><span class="req-icon">📄</span>Documentation</h3>
+                            <ul class="req-list">
+                                <li>Birth certificate or passport</li>
+                                <li>Proof of residency</li>
+                                <li>Parent/guardian identification</li>
+                                <li>Previous school enrollment records</li>
+                                <li>IEP or 504 plan (if applicable)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="req-checklist">
+                    <div class="checklist-header">
+                        <h3>Application Checklist</h3>
+                        <p style="color: #64748b;">Make sure you have everything ready</p>
+                    </div>
+                    <div class="checklist-items">
+                        <div class="checklist-item">
+                            <div class="checkbox"></div>
+                            <div class="checklist-text">Completed application form</div>
+                        </div>
+                        
+                        <div class="checklist-item">
+                            <div class="checkbox"></div>
+                            <div class="checklist-text">Official transcripts</div>
+                        </div>
+                        
+                        <div class="checklist-item">
+                            <div class="checkbox"></div>
+                            <div class="checklist-text">Test scores (SAT/PSAT)</div>
+                        </div>
+                        
+                        <div class="checklist-item">
+                            <div class="checkbox"></div>
+                            <div class="checklist-text">Two teacher recommendations</div>
+                        </div>
+                        
+                        <div class="checklist-item">
+                            <div class="checkbox"></div>
+                            <div class="checklist-text">Personal statement essay</div>
+                        </div>
+                        
+                        <div class="checklist-item">
+                            <div class="checkbox"></div>
+                            <div class="checklist-text">Immunization records</div>
+                        </div>
+                        
+                        <div class="checklist-item">
+                            <div class="checkbox"></div>
+                            <div class="checklist-text">Birth certificate</div>
+                        </div>
+                        
+                        <div class="checklist-item">
+                            <div class="checkbox"></div>
+                            <div class="checklist-text">Proof of residency</div>
+                        </div>
+                        
+                        <div class="checklist-item">
+                            <div class="checkbox"></div>
+                            <div class="checklist-text">Application fee ($50)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Section -->
+    <section id="application" class="application-section">
+        <div class="container">
+            <div class="app-grid">
+                <div class="app-content">
+                    <h2>Ready to Apply?</h2>
+                    <p>Start your Alpine High School journey today by completing our online application. Our admissions team is here to guide you through every step of the process.</p>
+                    
+                    <div class="app-buttons">
+                        <a href="#" class="btn-primary">Start Application</a>
+                        <a href="#" class="btn-secondary">Schedule Visit</a>
+                    </div>
+                </div>
+                
+                <div class="app-form">
+                    <div class="form-header">
+                        <h3>Quick Information Request</h3>
+                        <p>Get more information about Alpine High School</p>
+                    </div>
+                    
+                    <form id="info-request-form">
+                        <div class="form-group">
+                            <label for="studentName">Student Name *</label>
+                            <input type="text" id="studentName" name="studentName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="parentName">Parent/Guardian Name *</label>
+                            <input type="text" id="parentName" name="parentName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="currentGrade">Current Grade Level *</label>
+                            <select id="currentGrade" name="currentGrade" required>
+                                <option value="">Please select...</option>
+                                <option value="8">8th Grade (entering 9th)</option>
+                                <option value="9">9th Grade (transferring)</option>
+                                <option value="10">10th Grade (transferring)</option>
+                                <option value="11">11th Grade (transferring)</option>
+                                <option value="12">12th Grade (transferring)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="interests">Areas of Interest</label>
+                            <textarea id="interests" name="interests" placeholder="What programs or activities interest you most?" rows="3"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">Request Information</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Important Dates -->
+    <section class="deadlines-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 style="color: white;">Important Dates</h2>
+                <p style="color: rgba(255, 255, 255, 0.9);">Key dates for the 2024-2025 admission cycle</p>
+            </div>
+            <div class="deadlines-grid">
+                <div class="deadline-card">
+                    <span class="deadline-date">Dec 1</span>
+                    <h3 class="deadline-title">Early Application Deadline</h3>
+                    <p class="deadline-description">Submit your application by December 1st for priority consideration and early decision notification.</p>
+                </div>
+                
+                <div class="deadline-card">
+                    <span class="deadline-date">Jan 15</span>
+                    <h3 class="deadline-title">Regular Application Deadline</h3>
+                    <p class="deadline-description">Final deadline for fall 2025 admission applications. All materials must be received by this date.</p>
+                </div>
+                
+                <div class="deadline-card">
+                    <span class="deadline-date">Mar 1</span>
+                    <h3 class="deadline-title">Financial Aid Deadline</h3>
+                    <p class="deadline-description">Complete FAFSA and submit all financial aid documents for maximum scholarship consideration.</p>
+                </div>
+                
+                <div class="deadline-card">
+                    <span class="deadline-date">Apr 1</span>
+                    <h3 class="deadline-title">Admission Decisions</h3>
+                    <p class="deadline-description">All admission decisions will be communicated to families by April 1st via email and postal mail.</p>
+                </div>
+                
+                <div class="deadline-card">
+                    <span class="deadline-date">May 1</span>
+                    <h3 class="deadline-title">Enrollment Deposit</h3>
+                    <p class="deadline-description">Accepted students must submit enrollment deposit and course selection forms by May 1st.</p>
+                </div>
+                
+                <div class="deadline-card">
+                    <span class="deadline-date">Aug 15</span>
+                    <h3 class="deadline-title">New Student Orientation</h3>
+                    <p class="deadline-description">Mandatory orientation for all new students and families. Schedule meetings and campus tours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Financial Aid -->
+    <section class="financial-aid">
+        <div class="container">
+            <div class="section-header">
+                <h2>Financial Aid & Scholarships</h2>
+                <p>Making Alpine High School accessible to all qualified students</p>
+            </div>
+            <div class="aid-grid">
+                <div class="aid-card">
+                    <h3>Merit Scholarships</h3>
+                    <div class="aid-amount">Up to $5,000</div>
+                    <p>Academic scholarships based on GPA, test scores, and extracurricular achievements. Renewable annually with continued academic excellence.</p>
+                    <ul style="list-style: none; color: #64748b;">
+                        <li style="padding: 0.25rem 0;">✓ Presidential Scholar: $5,000</li>
+                        <li style="padding: 0.25rem 0;">✓ Dean's Scholar: $3,000</li>
+                        <li style="padding: 0.25rem 0;">✓ Honor Roll Scholar: $1,500</li>
+                    </ul>
+                </div>
+                
+                <div class="aid-card">
+                    <h3>Need-Based Aid</h3>
+                    <div class="aid-amount">Up to $8,000</div>
+                    <p>Financial assistance for families demonstrating financial need. Based on FAFSA and family financial circumstances.</p>
+                    <ul style="list-style: none; color: #64748b;">
+                        <li style="padding: 0.25rem 0;">✓ Full need-based grants</li>
+                        <li style="padding: 0.25rem 0;">✓ Partial tuition assistance</li>
+                        <li style="padding: 0.25rem 0;">✓ Work-study opportunities</li>
+                    </ul>
+                </div>
+                
+                <div class="aid-card">
+                    <h3>Special Programs</h3>
+                    <div class="aid-amount">Varies</div>
+                    <p>Specialized scholarships for unique talents, community service, and specific academic programs.</p>
+                    <ul style="list-style: none; color: #64748b;">
+                        <li style="padding: 0.25rem 0;">✓ STEM Excellence Award</li>
+                        <li style="padding: 0.25rem 0;">✓ Arts & Performance Grants</li>
+                        <li style="padding: 0.25rem 0;">✓ Community Service Recognition</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Admissions -->
+    <section class="contact-admissions">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2>Contact Admissions</h2>
+                    <p style="color: #cbd5e1; font-size: 1.1rem; margin-bottom: 2rem;">Our admissions team is here to help you through every step of the application process. Don't hesitate to reach out with questions!</p>
+                    
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <div class="contact-icon">👨‍💼</div>
+                            <div class="contact-details">
+                                <h4>Admissions Office</h4>
+                                <p>(555) 123-ALPS (2577)<br>admissions@alpinehigh.edu</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <div class="contact-icon">📍</div>
+                            <div class="contact-details">
+                                <h4>Visit Us</h4>
+                                <p>123 Education Drive<br>Learning City, LC 12345</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <div class="contact-icon">💰</div>
+                            <div class="contact-details">
+                                <h4>Financial Aid Office</h4>
+                                <p>(555) 123-4568<br>financialaid@alpinehigh.edu</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="visit-info">
+                    <h3>Schedule a Visit</h3>
+                    <p>Experience Alpine High School firsthand with a personalized campus tour. Meet with teachers, see our facilities, and get a feel for our vibrant community.</p>
+                    
+                    <h4 style="color: white; margin-bottom: 1rem;">Tour Times Available:</h4>
+                    <ul class="visit-times">
+                        <li><span>Monday - Friday</span><span>9:00 AM - 3:00 PM</span></li>
+                        <li><span>Saturday</span><span>10:00 AM - 2:00 PM</span></li>
+                        <li><span>Sunday</span><span>By Appointment</span></li>
+                    </ul>
+                    
+                    <div style="margin-top: 2rem;">
+                        <a href="#" class="btn-primary">Schedule Tour</a>
+                        <a href="#" class="btn-secondary" style="margin-left: 1rem;">Virtual Tour</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Alpine High School</h3>
+                    <p>Where excellence meets opportunity through exceptional education.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="students.html">Students</a></li>
+                        <li><a href="parents.html">Parents</a></li>
+                        <li><a href="teachers.html">Teachers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Admissions</h4>
+                    <ul>
+                        <li><a href="admissions.html">Apply Now</a></li>
+                        <li><a href="#">Requirements</a></li>
+                        <li><a href="#">Financial Aid</a></li>
+                        <li><a href="#">Schedule Visit</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li>📍 123 Education Drive</li>
+                        <li>📞 (555) 123-4567</li>
+                        <li>✉️ info@alpinehigh.edu</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Alpine High School. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

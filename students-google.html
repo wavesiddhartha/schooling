@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students - Alpine High School</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    
+    <!-- Material Design CSS -->
+    <link rel="stylesheet" href="google-material-styles.css">
+    
+    <meta name="description" content="Student portal and resources at Alpine High School. Access grades, schedules, clubs, and support services.">
+    <meta name="theme-color" content="#1976d2">
+</head>
+<body>
+    <!-- Material Navigation Bar -->
+    <nav class="md-navigation-bar">
+        <div class="md-nav-container">
+            <a href="index-google.html" class="md-nav-brand">
+                <span class="material-icons-round" style="margin-right: 8px; vertical-align: middle;">school</span>
+                Alpine High School
+            </a>
+            
+            <ul class="md-nav-menu">
+                <li class="md-nav-item">
+                    <a href="index-google.html" class="md-nav-link">Home</a>
+                </li>
+                <li class="md-nav-item">
+                    <a href="#about" class="md-nav-link">About</a>
+                </li>
+                <li class="md-nav-item">
+                    <a href="#programs" class="md-nav-link">Programs</a>
+                </li>
+                <li class="md-nav-item">
+                    <a href="#faculty" class="md-nav-link">Faculty</a>
+                </li>
+                <li class="md-nav-item">
+                    <a href="students-google.html" class="md-nav-link active">Students</a>
+                </li>
+                <li class="md-nav-item">
+                    <a href="#contact" class="md-nav-link">Contact</a>
+                </li>
+            </ul>
+            
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <a href="#portal" class="md-button md-button-tonal">Student Portal</a>
+                <button class="md-hamburger" style="display: none;">
+                    <span class="material-icons-round">menu</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="md-hero-section" style="padding: 120px 0 80px;">
+        <div class="md-container">
+            <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <h1 class="md-display-medium" style="background: linear-gradient(135deg, var(--md-primary), var(--md-tertiary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 24px;">
+                    Student Hub
+                </h1>
+                <p class="md-body-large" style="margin-bottom: 32px; color: var(--md-on-surface-variant);">
+                    Your central gateway to academic excellence, extracurricular activities, and student support services.
+                </p>
+                <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                    <a href="#quick-access" class="md-button md-button-filled" style="gap: 8px;">
+                        <span class="material-icons-round">dashboard</span>
+                        Quick Access
+                    </a>
+                    <a href="#resources" class="md-button md-button-outlined" style="gap: 8px;">
+                        <span class="material-icons-round">library_books</span>
+                        Resources
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Access Section -->
+    <section id="quick-access" class="md-section" style="background-color: var(--md-surface-container-low);">
+        <div class="md-container">
+            <h2 class="md-headline-large" style="text-align: center; margin-bottom: 48px;">Quick Access</h2>
+            
+            <div class="md-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+                <div class="md-card md-card-elevated">
+                    <div class="md-card-media" style="background: linear-gradient(135deg, #e3f2fd, #bbdefb); color: var(--md-primary); height: 120px;">
+                        <span class="material-icons-round" style="font-size: 48px;">grade</span>
+                    </div>
+                    <div class="md-card-content">
+                        <h3 class="md-title-large">Grades & Progress</h3>
+                        <p class="md-body-medium" style="color: var(--md-on-surface-variant); margin-bottom: 16px;">
+                            Access your current grades, assignment feedback, and academic progress tracking.
+                        </p>
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                            <div class="md-linear-progress" style="flex: 1;">
+                                <div class="md-linear-progress-bar" style="transform: scaleX(0.87);"></div>
+                            </div>
+                            <span class="md-body-small" style="color: var(--md-on-surface-variant);">87% Average</span>
+                        </div>
+                    </div>
+                    <div class="md-card-actions">
+                        <a href="#grades" class="md-button md-button-filled">View Grades</a>
+                    </div>
+                </div>
+
+                <div class="md-card md-card-elevated">
+                    <div class="md-card-media" style="background: linear-gradient(135deg, #f3e5f5, #e1bee7); color: var(--md-tertiary); height: 120px;">
+                        <span class="material-icons-round" style="font-size: 48px;">schedule</span>
+                    </div>
+                    <div class="md-card-content">
+                        <h3 class="md-title-large">Class Schedule</h3>
+                        <p class="md-body-medium" style="color: var(--md-on-surface-variant); margin-bottom: 16px;">
+                            View your daily class schedule, room assignments, and teacher information.
+                        </p>
+                        <div class="md-list" style="padding: 0;">
+                            <div class="md-list-item" style="padding: 8px 0;">
+                                <span class="material-icons-round md-list-item-icon" style="font-size: 20px;">access_time</span>
+                                <div class="md-list-item-content">
+                                    <div class="md-body-small">Next: AP Chemistry - Room 204</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md-card-actions">
+                        <a href="#schedule" class="md-button md-button-filled">View Schedule</a>
+                    </div>
+                </div>
+
+                <div class="md-card md-card-elevated">
+                    <div class="md-card-media" style="background: linear-gradient(135deg, #e8f5e8, #c8e6c9); color: var(--md-secondary); height: 120px;">
+                        <span class="material-icons-round" style="font-size: 48px;">library_books</span>
+                    </div>
+                    <div class="md-card-content">
+                        <h3 class="md-title-large">Digital Library</h3>
+                        <p class="md-body-medium" style="color: var(--md-on-surface-variant); margin-bottom: 16px;">
+                            Access thousands of digital books, research databases, and study materials.
+                        </p>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <div class="md-chip" style="font-size: 12px;">eBooks</div>
+                            <div class="md-chip" style="font-size: 12px;">Research</div>
+                            <div class="md-chip" style="font-size: 12px;">Databases</div>
+                        </div>
+                    </div>
+                    <div class="md-card-actions">
+                        <a href="#library" class="md-button md-button-filled">Browse Library</a>
+                    </div>
+                </div>
+
+                <div class="md-card md-card-elevated">
+                    <div class="md-card-media" style="background: linear-gradient(135deg, #fff3e0, #ffcc02); color: #bf360c; height: 120px;">
+                        <span class="material-icons-round" style="font-size: 48px;">restaurant</span>
+                    </div>
+                    <div class="md-card-content">
+                        <h3 class="md-title-large">Lunch Menu</h3>
+                        <p class="md-body-medium" style="color: var(--md-on-surface-variant); margin-bottom: 16px;">
+                            Check today's menu options and nutritional information for all meals.
+                        </p>
+                        <div class="md-list" style="padding: 0;">
+                            <div class="md-list-item" style="padding: 8px 0;">
+                                <span class="material-icons-round md-list-item-icon" style="font-size: 20px; color: #4caf50;">eco</span>
+                                <div class="md-list-item-content">
+                                    <div class="md-body-small">Today: Fresh Garden Salad Bar</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md-card-actions">
+                        <a href="#menu" class="md-button md-button-filled">View Menu</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="md-section">
+        <div class="md-container">
+            <h2 class="md-headline-large" style="text-align: center; margin-bottom: 48px;">Student Achievements</h2>
+            
+            <!-- Achievement Tabs -->
+            <div class="md-tabs" style="margin-bottom: 48px;">
+                <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 32px;">
+                    <button class="md-button md-button-tonal active md-tab" data-tab="academic">
+                        <span class="material-icons-round" style="margin-right: 8px;">psychology</span>
+                        Academic
+                    </button>
+                    <button class="md-button md-button-outlined md-tab" data-tab="sports">
+                        <span class="material-icons-round" style="margin-right: 8px;">emoji_events</span>
+                        Sports
+                    </button>
+                    <button class="md-button md-button-outlined md-tab" data-tab="arts">
+                        <span class="material-icons-round" style="margin-right: 8px;">palette</span>
+                        Arts
+                    </button>
+                    <button class="md-button md-button-outlined md-tab" data-tab="leadership">
+                        <span class="material-icons-round" style="margin-right: 8px;">groups</span>
+                        Leadership
+                    </button>
+                </div>
+
+                <!-- Academic Tab -->
+                <div class="md-tab-panel active" id="academic">
+                    <div class="md-grid">
+                        <div class="md-card md-card-outlined" style="text-align: center; padding: 32px;">
+                            <span class="material-icons-round" style="font-size: 48px; color: var(--md-primary); margin-bottom: 16px;">military_tech</span>
+                            <div class="md-display-small md-counter" data-target="23" style="color: var(--md-primary); margin-bottom: 8px;">0</div>
+                            <h4 class="md-title-medium">National Merit Scholars</h4>
+                            <p class="md-body-medium" style="color: var(--md-on-surface-variant);">Students recognized for outstanding academic performance</p>
+                        </div>
+                        
+                        <div class="md-card md-card-outlined" style="text-align: center; padding: 32px;">
+                            <span class="material-icons-round" style="font-size: 48px; color: var(--md-secondary); margin-bottom: 16px;">science</span>
+                            <div class="md-display-small" style="color: var(--md-secondary); margin-bottom: 8px;">1st</div>
+                            <h4 class="md-title-medium">Science Olympiad</h4>
+                            <p class="md-body-medium" style="color: var(--md-on-surface-variant);">State champions in multiple science categories</p>
+                        </div>
+                        
+                        <div class="md-card md-card-outlined" style="text-align: center; padding: 32px;">
+                            <span class="material-icons-round" style="font-size: 48px; color: var(--md-tertiary); margin-bottom: 16px;">calculate</span>
+                            <div class="md-display-small" style="color: var(--md-tertiary); margin-bottom: 8px;">Top 5</div>
+                            <h4 class="md-title-medium">Math Competition</h4>
+                            <p class="md-body-medium" style="color: var(--md-on-surface-variant);">Regional mathematics competition rankings</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sports Tab -->
+                <div class="md-tab-panel" id="sports" style="display: none;">
+                    <div class="md-grid">
+                        <div class="md-card md-card-outlined" style="text-align: center; padding: 32px;">
+                            <span class="material-icons-round" style="font-size: 48px; color: var(--md-primary); margin-bottom: 16px;">sports_basketball</span>
+                            <div class="md-display-small" style="color: var(--md-primary); margin-bottom: 8px;">Champions</div>
+                            <h4 class="md-title-medium">Basketball</h4>
+                            <p class="md-body-medium" style="color: var(--md-on-surface-variant);">State basketball championship winners</p>
+                        </div>
+                        
+                        <div class="md-card md-card-outlined" style="text-align: center; padding: 32px;">
+                            <span class="material-icons-round" style="font-size: 48px; color: var(--md-secondary); margin-bottom: 16px;">directions_run</span>
+                            <div class="md-display-small md-counter" data-target="5" style="color: var(--md-secondary); margin-bottom: 8px;">0</div>
+                            <h4 class="md-title-medium">Track Records</h4>
+                            <p class="md-body-medium" style="color: var(--md-on-surface-variant);">New school records set this season</p>
+                        </div>
+                        
+                        <div class="md-card md-card-outlined" style="text-align: center; padding: 32px;">
+                            <span class="material-icons-round" style="font-size: 48px; color: var(--md-tertiary); margin-bottom: 16px;">pool</span>
+                            <div class="md-display-small" style="color: var(--md-tertiary); margin-bottom: 8px;">2nd</div>
+                            <h4 class="md-title-medium">Swimming</h4>
+                            <p class="md-body-medium" style="color: var(--md-on-surface-variant);">Regional swimming championship placement</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Arts Tab -->
+                <div class="md-tab-panel" id="arts" style="display: none;">
+                    <div class="md-grid">
+                        <div class="md-card md-card-outlined" style="text-align: center; padding: 32px;">
+                            <span class="material-icons-round" style="font-size: 48px; color: var(--md-primary); margin-bottom: 16px;">music_note</span>
+                            <div class="md-display-small" style="color: var(--md-primary); margin-bottom: 8px;">Gold</div>
+                            <h4 class="md-title-medium">Orchestra</h4>
+                            <p class="md-body-medium" style="color: var(--md-on-surface-variant);">State music festival gold rating</p>
+                        </div>
+                        
+                        <div class="md-card md-card-outlined" style="text-align: center; padding: 32px;">
+                            <span class="material-icons-round" style="font-size: 48px; color: var(--md-secondary); margin-bottom: 16px;">theater_comedy</span>
+                            <div class="md-display-small" style="color: var(--md-secondary); margin-bottom: 8px;">Best Play</div>
+                            <h4 class="md-title-medium">Drama Club</h4>
+                            <p class="md-body-medium" style="color: var(--md-on-surface-variant);">Regional theater competition winner</p>
+                        </div>
+                        
+                        <div class="md-card md-card-outlined" style="text-align: center; padding: 32px;">
+                            <span class="material-icons-round" style="font-size: 48px; color: var(--md-tertiary); margin-bottom: 16px;">brush</span>
+                            <div class="md-display-small md-counter" data-target="15" style="color: var(--md-tertiary); margin-bottom: 8px;">0</div>
+                            <h4 class="md-title-medium">Art Awards</h4>
+                            <p class="md-body-medium" style="color: var(--md-on-surface-variant);">Student artwork recognized statewide</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leadership Tab -->
+                <div class="md-tab-panel" id="leadership" style="display: none;">
+                    <div class="md-grid">
+                        <div class="md-card md-card-outlined" style="text-align: center; padding: 32px;">
+                            <span class="material-icons-round" style="font-size: 48px; color: var(--md-primary); margin-bottom: 16px;">volunteer_activism</span>
+                            <div class="md-display-small md-counter" data-target="2500" style="color: var(--md-primary); margin-bottom: 8px;">0</div>
+                            <h4 class="md-title-medium">Service Hours</h4>
+                            <p class="md-body-medium" style="color: var(--md-on-surface-variant);">Community service hours completed this year</p>
+                        </div>
+                        
+                        <div class="md-card md-card-outlined" style="text-align: center; padding: 32px;">
+                            <span class="material-icons-round" style="font-size: 48px; color: var(--md-secondary); margin-bottom: 16px;">public</span>
+                            <div class="md-display-small" style="color: var(--md-secondary); margin-bottom: 8px;">Outstanding</div>
+                            <h4 class="md-title-medium">Model UN</h4>
+                            <p class="md-body-medium" style="color: var(--md-on-surface-variant);">Delegation awards at international conference</p>
+                        </div>
+                        
+                        <div class="md-card md-card-outlined" style="text-align: center; padding: 32px;">
+                            <span class="material-icons-round" style="font-size: 48px; color: var(--md-tertiary); margin-bottom: 16px;">lightbulb</span>
+                            <div class="md-display-small md-counter" data-target="3" style="color: var(--md-tertiary); margin-bottom: 8px;">0</div>
+                            <h4 class="md-title-medium">Patents Pending</h4>
+                            <p class="md-body-medium" style="color: var(--md-on-surface-variant);">Student inventions pending patent approval</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clubs & Activities Section -->
+    <section class="md-section" style="background-color: var(--md-surface-container-low);">
+        <div class="md-container">
+            <h2 class="md-headline-large" style="text-align: center; margin-bottom: 48px;">Clubs & Activities</h2>
+            
+            <!-- Filter Chips -->
+            <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 48px;">
+                <div class="md-chip selected md-filter-chip" data-category="all">All Clubs</div>
+                <div class="md-chip md-filter-chip" data-category="academic">Academic</div>
+                <div class="md-chip md-filter-chip" data-category="sports">Sports</div>
+                <div class="md-chip md-filter-chip" data-category="arts">Arts</div>
+                <div class="md-chip md-filter-chip" data-category="service">Service</div>
+                <div class="md-chip md-filter-chip" data-category="stem">STEM</div>
+            </div>
+            
+            <div class="md-grid">
+                <!-- Academic Clubs -->
+                <div class="md-card md-card-outlined club-card" data-category="academic">
+                    <div class="md-card-content">
+                        <div style="display: flex; align-items: center; margin-bottom: 16px;">
+                            <div style="width: 48px; height: 48px; background: var(--md-primary-container); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
+                                <span class="material-icons-round" style="color: var(--md-on-primary-container);">psychology</span>
+                            </div>
+                            <div>
+                                <h3 class="md-title-medium">Chess Club</h3>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <span class="material-icons-round" style="font-size: 16px; color: var(--md-on-surface-variant);">groups</span>
+                                    <span class="md-body-small" style="color: var(--md-on-surface-variant);">45 members</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="md-body-medium" style="color: var(--md-on-surface-variant); margin-bottom: 16px;">
+                            Strategic thinking and competitive chess tournaments
+                        </p>
+                        <div class="md-list-item" style="padding: 8px 0;">
+                            <span class="material-icons-round md-list-item-icon" style="font-size: 18px;">schedule</span>
+                            <div class="md-list-item-content">
+                                <div class="md-body-small">Tuesdays & Thursdays, 3:30 PM</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md-card-actions">
+                        <button class="md-button md-button-text">Join Club</button>
+                        <button class="md-button md-button-text">Learn More</button>
+                    </div>
+                </div>
+
+                <!-- STEM Clubs -->
+                <div class="md-card md-card-outlined club-card" data-category="stem">
+                    <div class="md-card-content">
+                        <div style="display: flex; align-items: center; margin-bottom: 16px;">
+                            <div style="width: 48px; height: 48px; background: var(--md-secondary-container); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
+                                <span class="material-icons-round" style="color: var(--md-on-secondary-container);">precision_manufacturing</span>
+                            </div>
+                            <div>
+                                <h3 class="md-title-medium">Robotics Team</h3>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <span class="material-icons-round" style="font-size: 16px; color: var(--md-on-surface-variant);">groups</span>
+                                    <span class="md-body-small" style="color: var(--md-on-surface-variant);">32 members</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="md-body-medium" style="color: var(--md-on-surface-variant); margin-bottom: 16px;">
+                            Build, program, and compete with cutting-edge robots
+                        </p>
+                        <div class="md-list-item" style="padding: 8px 0;">
+                            <span class="material-icons-round md-list-item-icon" style="font-size: 18px;">schedule</span>
+                            <div class="md-list-item-content">
+                                <div class="md-body-small">Mon, Wed, Fri, 4:00 PM</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md-card-actions">
+                        <button class="md-button md-button-text">Join Club</button>
+                        <button class="md-button md-button-text">Learn More</button>
+                    </div>
+                </div>
+
+                <!-- Arts Clubs -->
+                <div class="md-card md-card-outlined club-card" data-category="arts">
+                    <div class="md-card-content">
+                        <div style="display: flex; align-items: center; margin-bottom: 16px;">
+                            <div style="width: 48px; height: 48px; background: var(--md-tertiary-container); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
+                                <span class="material-icons-round" style="color: var(--md-on-tertiary-container);">music_note</span>
+                            </div>
+                            <div>
+                                <h3 class="md-title-medium">Jazz Ensemble</h3>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <span class="material-icons-round" style="font-size: 16px; color: var(--md-on-surface-variant);">groups</span>
+                                    <span class="md-body-small" style="color: var(--md-on-surface-variant);">28 members</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="md-body-medium" style="color: var(--md-on-surface-variant); margin-bottom: 16px;">
+                            Express yourself through contemporary jazz performances
+                        </p>
+                        <div class="md-list-item" style="padding: 8px 0;">
+                            <span class="material-icons-round md-list-item-icon" style="font-size: 18px;">schedule</span>
+                            <div class="md-list-item-content">
+                                <div class="md-body-small">Daily, 7:30 AM</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md-card-actions">
+                        <button class="md-button md-button-text">Join Club</button>
+                        <button class="md-button md-button-text">Learn More</button>
+                    </div>
+                </div>
+
+                <!-- Service Clubs -->
+                <div class="md-card md-card-outlined club-card" data-category="service">
+                    <div class="md-card-content">
+                        <div style="display: flex; align-items: center; margin-bottom: 16px;">
+                            <div style="width: 48px; height: 48px; background: var(--md-primary-container); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
+                                <span class="material-icons-round" style="color: var(--md-on-primary-container);">favorite</span>
+                            </div>
+                            <div>
+                                <h3 class="md-title-medium">Key Club</h3>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <span class="material-icons-round" style="font-size: 16px; color: var(--md-on-surface-variant);">groups</span>
+                                    <span class="md-body-small" style="color: var(--md-on-surface-variant);">67 members</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="md-body-medium" style="color: var(--md-on-surface-variant); margin-bottom: 16px;">
+                            Community service and leadership development opportunities
+                        </p>
+                        <div class="md-list-item" style="padding: 8px 0;">
+                            <span class="material-icons-round md-list-item-icon" style="font-size: 18px;">schedule</span>
+                            <div class="md-list-item-content">
+                                <div class="md-body-small">Wednesdays, 3:45 PM</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md-card-actions">
+                        <button class="md-button md-button-text">Join Club</button>
+                        <button class="md-button md-button-text">Learn More</button>
+                    </div>
+                </div>
+
+                <!-- More clubs... -->
+                <div class="md-card md-card-outlined club-card" data-category="academic">
+                    <div class="md-card-content">
+                        <div style="display: flex; align-items: center; margin-bottom: 16px;">
+                            <div style="width: 48px; height: 48px; background: var(--md-secondary-container); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
+                                <span class="material-icons-round" style="color: var(--md-on-secondary-container);">forum</span>
+                            </div>
+                            <div>
+                                <h3 class="md-title-medium">Debate Team</h3>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <span class="material-icons-round" style="font-size: 16px; color: var(--md-on-surface-variant);">groups</span>
+                                    <span class="md-body-small" style="color: var(--md-on-surface-variant);">24 members</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="md-body-medium" style="color: var(--md-on-surface-variant); margin-bottom: 16px;">
+                            Develop critical thinking and public speaking skills
+                        </p>
+                        <div class="md-list-item" style="padding: 8px 0;">
+                            <span class="material-icons-round md-list-item-icon" style="font-size: 18px;">schedule</span>
+                            <div class="md-list-item-content">
+                                <div class="md-body-small">Tuesdays, 4:15 PM</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md-card-actions">
+                        <button class="md-button md-button-text">Join Club</button>
+                        <button class="md-button md-button-text">Learn More</button>
+                    </div>
+                </div>
+
+                <div class="md-card md-card-outlined club-card" data-category="stem">
+                    <div class="md-card-content">
+                        <div style="display: flex; align-items: center; margin-bottom: 16px;">
+                            <div style="width: 48px; height: 48px; background: var(--md-tertiary-container); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
+                                <span class="material-icons-round" style="color: var(--md-on-tertiary-container);">code</span>
+                            </div>
+                            <div>
+                                <h3 class="md-title-medium">Coding Club</h3>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <span class="material-icons-round" style="font-size: 16px; color: var(--md-on-surface-variant);">groups</span>
+                                    <span class="md-body-small" style="color: var(--md-on-surface-variant);">41 members</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="md-body-medium" style="color: var(--md-on-surface-variant); margin-bottom: 16px;">
+                            Learn programming and develop amazing applications
+                        </p>
+                        <div class="md-list-item" style="padding: 8px 0;">
+                            <span class="material-icons-round md-list-item-icon" style="font-size: 18px;">schedule</span>
+                            <div class="md-list-item-content">
+                                <div class="md-body-small">Thursdays, 4:00 PM</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md-card-actions">
+                        <button class="md-button md-button-text">Join Club</button>
+                        <button class="md-button md-button-text">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="md-section">
+        <div class="md-container">
+            <h2 class="md-headline-large" style="text-align: center; margin-bottom: 48px;">Student Resources</h2>
+            
+            <div class="md-grid">
+                <div class="md-card md-card-elevated">
+                    <div class="md-card-content" style="text-align: center;">
+                        <span class="material-icons-round" style="font-size: 48px; color: var(--md-primary); margin-bottom: 16px;">support_agent</span>
+                        <h3 class="md-title-large">Academic Support</h3>
+                        <p class="md-body-medium" style="color: var(--md-on-surface-variant); margin-bottom: 24px;">
+                            Get personalized help with tutoring, study groups, and academic counseling.
+                        </p>
+                        <div class="md-list" style="text-align: left; padding: 0; margin-bottom: 24px;">
+                            <div class="md-list-item" style="padding: 8px 0;">
+                                <span class="material-icons-round md-list-item-icon" style="font-size: 18px; color: var(--md-primary);">check</span>
+                                <div class="md-list-item-content">
+                                    <div class="md-body-medium">Peer tutoring sessions</div>
+                                </div>
+                            </div>
+                            <div class="md-list-item" style="padding: 8px 0;">
+                                <span class="material-icons-round md-list-item-icon" style="font-size: 18px; color: var(--md-primary);">check</span>
+                                <div class="md-list-item-content">
+                                    <div class="md-body-medium">Study groups and workshops</div>
+                                </div>
+                            </div>
+                            <div class="md-list-item" style="padding: 8px 0;">
+                                <span class="material-icons-round md-list-item-icon" style="font-size: 18px; color: var(--md-primary);">check</span>
+                                <div class="md-list-item-content">
+                                    <div class="md-body-medium">Academic counseling</div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#tutoring" class="md-button md-button-filled">Get Support</a>
+                    </div>
+                </div>
+
+                <div class="md-card md-card-elevated">
+                    <div class="md-card-content" style="text-align: center;">
+                        <span class="material-icons-round" style="font-size: 48px; color: var(--md-secondary); margin-bottom: 16px;">favorite</span>
+                        <h3 class="md-title-large">Wellness Center</h3>
+                        <p class="md-body-medium" style="color: var(--md-on-surface-variant); margin-bottom: 24px;">
+                            Comprehensive mental health and wellness support for all students.
+                        </p>
+                        <div class="md-list" style="text-align: left; padding: 0; margin-bottom: 24px;">
+                            <div class="md-list-item" style="padding: 8px 0;">
+                                <span class="material-icons-round md-list-item-icon" style="font-size: 18px; color: var(--md-secondary);">check</span>
+                                <div class="md-list-item-content">
+                                    <div class="md-body-medium">Licensed counselors</div>
+                                </div>
+                            </div>
+                            <div class="md-list-item" style="padding: 8px 0;">
+                                <span class="material-icons-round md-list-item-icon" style="font-size: 18px; color: var(--md-secondary);">check</span>
+                                <div class="md-list-item-content">
+                                    <div class="md-body-medium">Stress management workshops</div>
+                                </div>
+                            </div>
+                            <div class="md-list-item" style="padding: 8px 0;">
+                                <span class="material-icons-round md-list-item-icon" style="font-size: 18px; color: var(--md-secondary);">check</span>
+                                <div class="md-list-item-content">
+                                    <div class="md-body-medium">Peer support groups</div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#wellness" class="md-button md-button-filled">Learn More</a>
+                    </div>
+                </div>
+
+                <div class="md-card md-card-elevated">
+                    <div class="md-card-content" style="text-align: center;">
+                        <span class="material-icons-round" style="font-size: 48px; color: var(--md-tertiary); margin-bottom: 16px;">computer</span>
+                        <h3 class="md-title-large">Technology Support</h3>
+                        <p class="md-body-medium" style="color: var(--md-on-surface-variant); margin-bottom: 24px;">
+                            IT help desk and device support for all your technology needs.
+                        </p>
+                        <div class="md-list" style="text-align: left; padding: 0; margin-bottom: 24px;">
+                            <div class="md-list-item" style="padding: 8px 0;">
+                                <span class="material-icons-round md-list-item-icon" style="font-size: 18px; color: var(--md-tertiary);">check</span>
+                                <div class="md-list-item-content">
+                                    <div class="md-body-medium">Device troubleshooting</div>
+                                </div>
+                            </div>
+                            <div class="md-list-item" style="padding: 8px 0;">
+                                <span class="material-icons-round md-list-item-icon" style="font-size: 18px; color: var(--md-tertiary);">check</span>
+                                <div class="md-list-item-content">
+                                    <div class="md-body-medium">Software assistance</div>
+                                </div>
+                            </div>
+                            <div class="md-list-item" style="padding: 8px 0;">
+                                <span class="material-icons-round md-list-item-icon" style="font-size: 18px; color: var(--md-tertiary);">check</span>
+                                <div class="md-list-item-content">
+                                    <div class="md-body-medium">Digital literacy training</div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#tech-support" class="md-button md-button-filled">Get Help</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="md-section" style="background: linear-gradient(135deg, var(--md-primary-container), var(--md-secondary-container));">
+        <div class="md-container" style="text-align: center;">
+            <h2 class="md-display-small">Get Involved Today</h2>
+            <p class="md-body-large" style="margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto; color: var(--md-on-surface-variant);">
+                Join clubs, access resources, and make the most of your Alpine High School experience.
+            </p>
+            <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                <a href="#join-club" class="md-button md-button-filled" style="gap: 8px;">
+                    <span class="material-icons-round">group_add</span>
+                    Join a Club
+                </a>
+                <a href="#portal" class="md-button md-button-outlined" style="gap: 8px;">
+                    <span class="material-icons-round">dashboard</span>
+                    Student Portal
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="md-section" style="background-color: var(--md-surface-container-highest);">
+        <div class="md-container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 48px; margin-bottom: 48px;">
+                <div>
+                    <div style="display: flex; align-items: center; margin-bottom: 16px;">
+                        <span class="material-icons-round" style="margin-right: 8px; color: var(--md-primary);">school</span>
+                        <span class="md-title-large">Alpine High School</span>
+                    </div>
+                    <p class="md-body-medium" style="color: var(--md-on-surface-variant);">
+                        Inspiring excellence, fostering growth, and building tomorrow's leaders.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="md-title-medium" style="margin-bottom: 16px;">Student Resources</h4>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <a href="#portal" class="md-button md-button-text" style="justify-content: flex-start;">Student Portal</a>
+                        <a href="#grades" class="md-button md-button-text" style="justify-content: flex-start;">Grades & Progress</a>
+                        <a href="#library" class="md-button md-button-text" style="justify-content: flex-start;">Digital Library</a>
+                        <a href="#support" class="md-button md-button-text" style="justify-content: flex-start;">Academic Support</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="md-title-medium" style="margin-bottom: 16px;">Contact</h4>
+                    <div class="md-list" style="padding: 0;">
+                        <div class="md-list-item" style="padding: 8px 0;">
+                            <span class="material-icons-round md-list-item-icon">phone</span>
+                            <div class="md-list-item-content">
+                                <div class="md-body-medium">(555) 123-4567</div>
+                            </div>
+                        </div>
+                        <div class="md-list-item" style="padding: 8px 0;">
+                            <span class="material-icons-round md-list-item-icon">email</span>
+                            <div class="md-list-item-content">
+                                <div class="md-body-medium">students@alpinehigh.edu</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <hr style="border: none; height: 1px; background-color: var(--md-outline-variant); margin: 0 0 24px 0;">
+            
+            <p class="md-body-medium" style="color: var(--md-on-surface-variant); text-align: center;">
+                &copy; 2025 Alpine High School. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- FAB -->
+    <button class="md-fab" style="position: fixed; bottom: 24px; right: 24px; z-index: 100;" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <span class="material-icons-round">keyboard_arrow_up</span>
+    </button>
+
+    <script src="google-material-script.js"></script>
+    <script>
+        // Club filtering functionality
+        document.querySelectorAll('.md-filter-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                const category = chip.dataset.category;
+                
+                // Update active chip
+                document.querySelectorAll('.md-filter-chip').forEach(c => c.classList.remove('selected'));
+                chip.classList.add('selected');
+                
+                // Filter club cards
+                document.querySelectorAll('.club-card').forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Tab functionality
+        document.querySelectorAll('.md-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.dataset.tab;
+                
+                // Update active tab
+                document.querySelectorAll('.md-tab').forEach(t => {
+                    t.classList.remove('active', 'md-button-tonal');
+                    t.classList.add('md-button-outlined');
+                });
+                tab.classList.remove('md-button-outlined');
+                tab.classList.add('active', 'md-button-tonal');
+                
+                // Show corresponding panel
+                document.querySelectorAll('.md-tab-panel').forEach(panel => {
+                    panel.style.display = 'none';
+                    panel.classList.remove('active');
+                });
+                
+                const activePanel = document.getElementById(tabId);
+                if (activePanel) {
+                    activePanel.style.display = 'block';
+                    activePanel.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teachers - Alpine High School</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .page-hero {
+            padding: 150px 0 100px;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .page-hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .page-hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .teacher-quick-links {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .teacher-links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .teacher-link-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .teacher-link-card:hover {
+            border-color: #f59e0b;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.15);
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .teacher-link-icon {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .professional-development {
+            padding: 100px 0;
+            background: #f8fafc;
+        }
+        
+        .pd-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+        
+        .pd-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            border-left: 5px solid #f59e0b;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .pd-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pd-card h3 {
+            color: #1e293b;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .pd-card p {
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .pd-features {
+            list-style: none;
+        }
+        
+        .pd-features li {
+            padding: 0.5rem 0;
+            color: #475569;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .pd-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #f59e0b;
+            font-weight: bold;
+        }
+        
+        .resources-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .resources-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .resource-tab {
+            background: white;
+            border: 2px solid #e2e8f0;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .resource-tab.active {
+            background: #f59e0b;
+            border-color: #f59e0b;
+            color: white;
+        }
+        
+        .resource-content {
+            display: none;
+        }
+        
+        .resource-content.active {
+            display: block;
+        }
+        
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minMax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .resource-item {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid #f59e0b;
+            transition: all 0.3s ease;
+        }
+        
+        .resource-item:hover {
+            background: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .resource-item h4 {
+            color: #1e293b;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .resource-item p {
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .resource-link {
+            background: #f59e0b;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .resource-link:hover {
+            background: #d97706;
+            transform: translateY(-2px);
+            text-decoration: none;
+            color: white;
+        }
+        
+        .collaboration-section {
+            padding: 100px 0;
+            background: #f8fafc;
+        }
+        
+        .collaboration-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .collab-content h2 {
+            font-size: 2.5rem;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+        }
+        
+        .collab-content p {
+            color: #64748b;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+        
+        .collab-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .collab-feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .collab-icon {
+            background: #f59e0b;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .collab-feature h4 {
+            color: #1e293b;
+            margin-bottom: 0.25rem;
+        }
+        
+        .collab-feature p {
+            color: #64748b;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+        
+        .collab-image {
+            text-align: center;
+        }
+        
+        .collab-image img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .benefits-section {
+            padding: 100px 0;
+            background: #1e293b;
+            color: white;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .benefit-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+        
+        .benefit-icon {
+            background: #f59e0b;
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .benefit-card h3 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .benefit-card p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+        
+        .support-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minMax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .support-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid #f59e0b;
+            transition: all 0.3s ease;
+        }
+        
+        .support-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .support-card h3 {
+            color: #1e293b;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .support-emoji {
+            font-size: 1.5rem;
+        }
+        
+        .contact-info {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+        
+        .contact-info p {
+            margin: 0.25rem 0;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .teacher-links-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .collaboration-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .resources-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2><a href="index.html" style="color: inherit; text-decoration: none;">Alpine High School</a></h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="students.html" class="nav-link">Students</a></li>
+                <li><a href="parents.html" class="nav-link">Parents</a></li>
+                <li><a href="teachers.html" class="nav-link active">Teachers</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="admissions.html" class="nav-link">Admissions</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="admissions.html" class="cta-button">Apply Now</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Teacher Resources</h1>
+            <p>Supporting our dedicated educators with the tools, resources, and professional development opportunities needed to inspire student excellence.</p>
+        </div>
+    </section>
+
+    <!-- Teacher Quick Links -->
+    <section class="teacher-quick-links">
+        <div class="container">
+            <div class="section-header">
+                <h2>Quick Access</h2>
+                <p>Essential tools and resources for Alpine High School educators</p>
+            </div>
+            <div class="teacher-links-grid">
+                <a href="#" class="teacher-link-card">
+                    <div class="teacher-link-icon">🖥️</div>
+                    <h3>Staff Portal</h3>
+                    <p>Access gradebook, attendance, lesson plans, and administrative tools.</p>
+                </a>
+                
+                <a href="#" class="teacher-link-card">
+                    <div class="teacher-link-icon">📚</div>
+                    <h3>Curriculum Resources</h3>
+                    <p>Standards-aligned materials, pacing guides, and instructional resources.</p>
+                </a>
+                
+                <a href="#" class="teacher-link-card">
+                    <div class="teacher-link-icon">💻</div>
+                    <h3>Learning Management</h3>
+                    <p>Google Classroom, Canvas, and digital learning platforms.</p>
+                </a>
+                
+                <a href="#" class="teacher-link-card">
+                    <div class="teacher-link-icon">📅</div>
+                    <h3>Staff Calendar</h3>
+                    <p>Meeting schedules, professional development, and important dates.</p>
+                </a>
+                
+                <a href="#" class="teacher-link-card">
+                    <div class="teacher-link-icon">🏥</div>
+                    <h3>Employee Benefits</h3>
+                    <p>Health insurance, retirement plans, and HR information.</p>
+                </a>
+                
+                <a href="#" class="teacher-link-card">
+                    <div class="teacher-link-icon">📋</div>
+                    <h3>Forms & Procedures</h3>
+                    <p>Administrative forms, policies, and procedural documentation.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Development -->
+    <section class="professional-development">
+        <div class="container">
+            <div class="section-header">
+                <h2>Professional Development</h2>
+                <p>Continuous growth opportunities to enhance teaching excellence</p>
+            </div>
+            <div class="pd-grid">
+                <div class="pd-card">
+                    <h3>Continuing Education</h3>
+                    <p>Alpine High School supports ongoing learning through various professional development opportunities designed to enhance teaching effectiveness.</p>
+                    <ul class="pd-features">
+                        <li>Graduate course reimbursement up to $3,000/year</li>
+                        <li>Conference attendance support</li>
+                        <li>Professional learning communities</li>
+                        <li>Summer institute programs</li>
+                    </ul>
+                </div>
+                
+                <div class="pd-card">
+                    <h3>Technology Integration</h3>
+                    <p>Stay current with educational technology through comprehensive training programs and ongoing support.</p>
+                    <ul class="pd-features">
+                        <li>Google for Education certification</li>
+                        <li>Interactive whiteboard training</li>
+                        <li>1:1 device program support</li>
+                        <li>Digital curriculum resources</li>
+                    </ul>
+                </div>
+                
+                <div class="pd-card">
+                    <h3>Mentorship Program</h3>
+                    <p>New teachers receive comprehensive support through our structured mentorship program with experienced educators.</p>
+                    <ul class="pd-features">
+                        <li>Assigned mentor teacher</li>
+                        <li>Weekly check-ins and support</li>
+                        <li>Classroom observation feedback</li>
+                        <li>New teacher orientation program</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teaching Resources -->
+    <section class="resources-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Teaching Resources</h2>
+                <p>Comprehensive materials and tools to support effective instruction</p>
+            </div>
+            
+            <div class="resources-tabs">
+                <button class="resource-tab active" onclick="showResourceTab('curriculum')">Curriculum</button>
+                <button class="resource-tab" onclick="showResourceTab('assessment')">Assessment</button>
+                <button class="resource-tab" onclick="showResourceTab('technology')">Technology</button>
+                <button class="resource-tab" onclick="showResourceTab('support')">Student Support</button>
+            </div>
+            
+            <div id="curriculum" class="resource-content active">
+                <div class="resource-grid">
+                    <div class="resource-item">
+                        <h4>Standards-Based Materials</h4>
+                        <p>Access to comprehensive curriculum materials aligned with state and national standards.</p>
+                        <a href="#" class="resource-link">Browse Materials</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <h4>Pacing Guides</h4>
+                        <p>Detailed pacing guides for each subject area to ensure consistent curriculum delivery.</p>
+                        <a href="#" class="resource-link">View Guides</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <h4>Cross-Curricular Resources</h4>
+                        <p>Interdisciplinary projects and resources to connect learning across subject areas.</p>
+                        <a href="#" class="resource-link">Explore Resources</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <h4>Differentiation Strategies</h4>
+                        <p>Tools and techniques for adapting instruction to meet diverse learner needs.</p>
+                        <a href="#" class="resource-link">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="assessment" class="resource-content">
+                <div class="resource-grid">
+                    <div class="resource-item">
+                        <h4>Formative Assessment Tools</h4>
+                        <p>Digital and traditional tools for ongoing assessment of student progress.</p>
+                        <a href="#" class="resource-link">Access Tools</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <h4>Data Analysis Resources</h4>
+                        <p>Templates and tools for analyzing student performance data and informing instruction.</p>
+                        <a href="#" class="resource-link">View Resources</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <h4>Rubrics & Scoring Guides</h4>
+                        <p>Standards-based rubrics and assessment criteria for consistent evaluation.</p>
+                        <a href="#" class="resource-link">Download Rubrics</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <h4>Student Portfolio Systems</h4>
+                        <p>Digital portfolio platforms for documenting and showcasing student growth.</p>
+                        <a href="#" class="resource-link">Get Started</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="technology" class="resource-content">
+                <div class="resource-grid">
+                    <div class="resource-item">
+                        <h4>Learning Management Systems</h4>
+                        <p>Comprehensive training and support for Google Classroom, Canvas, and other platforms.</p>
+                        <a href="#" class="resource-link">Get Training</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <h4>Educational Apps & Software</h4>
+                        <p>Curated collection of educational applications approved for classroom use.</p>
+                        <a href="#" class="resource-link">Browse Apps</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <h4>Interactive Whiteboards</h4>
+                        <p>Resources, lessons, and training for maximizing interactive whiteboard effectiveness.</p>
+                        <a href="#" class="resource-link">View Resources</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <h4>Tech Support</h4>
+                        <p>24/7 technical support for all educational technology needs and troubleshooting.</p>
+                        <a href="#" class="resource-link">Contact Support</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="support" class="resource-content">
+                <div class="resource-grid">
+                    <div class="resource-item">
+                        <h4>Special Education Resources</h4>
+                        <p>Tools and strategies for supporting students with diverse learning needs.</p>
+                        <a href="#" class="resource-link">Access Resources</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <h4>English Language Learners</h4>
+                        <p>ESL resources and strategies for supporting multilingual students.</p>
+                        <a href="#" class="resource-link">Learn More</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <h4>Social-Emotional Learning</h4>
+                        <p>SEL curriculum and strategies for building student emotional intelligence.</p>
+                        <a href="#" class="resource-link">Explore SEL</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <h4>Crisis Support Protocols</h4>
+                        <p>Emergency procedures and mental health support resources for students in crisis.</p>
+                        <a href="#" class="resource-link">View Protocols</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collaboration -->
+    <section class="collaboration-section">
+        <div class="container">
+            <div class="collaboration-grid">
+                <div class="collab-content">
+                    <h2>Collaborative Culture</h2>
+                    <p>At Alpine High School, we believe in the power of collaboration. Our professional learning communities and team-based approach ensure that every teacher has the support they need to succeed.</p>
+                    
+                    <div class="collab-features">
+                        <div class="collab-feature">
+                            <div class="collab-icon">👥</div>
+                            <div>
+                                <h4>Professional Learning Communities</h4>
+                                <p>Regular collaboration time to analyze data, share strategies, and plan together.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="collab-feature">
+                            <div class="collab-icon">📊</div>
+                            <div>
+                                <h4>Data-Driven Decision Making</h4>
+                                <p>Use student data to inform instruction and improve learning outcomes.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="collab-feature">
+                            <div class="collab-icon">🎯</div>
+                            <div>
+                                <h4>Shared Goals & Vision</h4>
+                                <p>Work together toward common objectives for student achievement and growth.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="collab-image">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80" alt="Teacher collaboration">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Employee Benefits -->
+    <section class="benefits-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 style="color: white;">Employee Benefits</h2>
+                <p style="color: #cbd5e1;">Comprehensive benefits package supporting our dedicated educators</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🏥</div>
+                    <h3>Health & Wellness</h3>
+                    <p>Comprehensive health, dental, and vision insurance with low employee premiums.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">💰</div>
+                    <h3>Competitive Salary</h3>
+                    <p>Above-average compensation with annual increases and performance bonuses.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">🏖️</div>
+                    <h3>Time Off</h3>
+                    <p>Generous vacation, sick leave, and personal days plus all school holidays.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎓</div>
+                    <h3>Education Support</h3>
+                    <p>Tuition reimbursement for advanced degrees and professional development.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">🏦</div>
+                    <h3>Retirement Plans</h3>
+                    <p>Excellent retirement benefits including pension and 403(b) matching.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">👨‍👩‍👧‍👦</div>
+                    <h3>Work-Life Balance</h3>
+                    <p>Flexible scheduling options and family-friendly policies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Services -->
+    <section class="support-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Support Services</h2>
+                <p>Comprehensive support network for our teaching staff</p>
+            </div>
+            <div class="support-grid">
+                <div class="support-card">
+                    <h3><span class="support-emoji">👨‍💼</span>Administration Support</h3>
+                    <p>Open-door policy with supportive administration committed to teacher success.</p>
+                    <div class="contact-info">
+                        <p><strong>Principal:</strong> Dr. Sarah Mitchell</p>
+                        <p><strong>Assistant Principal:</strong> Mr. James Wilson</p>
+                        <p><strong>Office:</strong> (555) 123-4567</p>
+                    </div>
+                </div>
+                
+                <div class="support-card">
+                    <h3><span class="support-emoji">🛠️</span>Instructional Coaching</h3>
+                    <p>Experienced instructional coaches available for classroom support and professional growth.</p>
+                    <div class="contact-info">
+                        <p><strong>Math Coach:</strong> Ms. Lisa Chen</p>
+                        <p><strong>Literacy Coach:</strong> Mr. David Rodriguez</p>
+                        <p><strong>STEM Coach:</strong> Dr. Maria Garcia</p>
+                    </div>
+                </div>
+                
+                <div class="support-card">
+                    <h3><span class="support-emoji">💻</span>Technology Support</h3>
+                    <p>Dedicated IT team providing immediate support for all technology needs.</p>
+                    <div class="contact-info">
+                        <p><strong>Help Desk:</strong> (555) 123-TECH</p>
+                        <p><strong>Email:</strong> techsupport@alpinehigh.edu</p>
+                        <p><strong>Response Time:</strong> Within 2 hours</p>
+                    </div>
+                </div>
+                
+                <div class="support-card">
+                    <h3><span class="support-emoji">📚</span>Curriculum Support</h3>
+                    <p>Curriculum specialists available to assist with standards alignment and instructional design.</p>
+                    <div class="contact-info">
+                        <p><strong>Curriculum Director:</strong> Dr. Jennifer Adams</p>
+                        <p><strong>Assessment Coordinator:</strong> Ms. Amy Johnson</p>
+                        <p><strong>Office:</strong> (555) 123-4568</p>
+                    </div>
+                </div>
+                
+                <div class="support-card">
+                    <h3><span class="support-emoji">🧠</span>Student Services</h3>
+                    <p>Comprehensive student support team including counselors, social workers, and specialists.</p>
+                    <div class="contact-info">
+                        <p><strong>Head Counselor:</strong> Ms. Rachel Thompson</p>
+                        <p><strong>Social Worker:</strong> Mr. Carlos Morales</p>
+                        <p><strong>Psychologist:</strong> Dr. Emily Foster</p>
+                    </div>
+                </div>
+                
+                <div class="support-card">
+                    <h3><span class="support-emoji">🎯</span>Special Education</h3>
+                    <p>Special education team providing support for inclusive classroom practices and IEP implementation.</p>
+                    <div class="contact-info">
+                        <p><strong>SPED Coordinator:</strong> Ms. Patricia Lee</p>
+                        <p><strong>Behavior Specialist:</strong> Mr. Robert Kim</p>
+                        <p><strong>Office:</strong> (555) 123-4569</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Alpine High School</h3>
+                    <p>Where excellence meets opportunity through exceptional education.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="students.html">Students</a></li>
+                        <li><a href="parents.html">Parents</a></li>
+                        <li><a href="teachers.html">Teachers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Teacher Resources</h4>
+                    <ul>
+                        <li><a href="#">Staff Portal</a></li>
+                        <li><a href="#">Professional Development</a></li>
+                        <li><a href="#">Curriculum Resources</a></li>
+                        <li><a href="#">Employee Benefits</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li>📍 123 Education Drive</li>
+                        <li>📞 (555) 123-4567</li>
+                        <li>✉️ info@alpinehigh.edu</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Alpine High School. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function showResourceTab(tabName) {
+            // Hide all resource contents
+            const resourceContents = document.querySelectorAll('.resource-content');
+            resourceContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            const tabButtons = document.querySelectorAll('.resource-tab');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show selected resource content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

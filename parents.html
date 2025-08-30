@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parents - Alpine High School</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .page-hero {
+            padding: 150px 0 100px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .page-hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .page-hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .parent-quick-links {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .parent-links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .parent-link-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .parent-link-card:hover {
+            border-color: #10b981;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.15);
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .parent-link-icon {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .parent-communication {
+            padding: 100px 0;
+            background: #f8fafc;
+        }
+        
+        .communication-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .communication-content h2 {
+            font-size: 2.5rem;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+        }
+        
+        .communication-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .method-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .method-icon {
+            background: #10b981;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .method-info h3 {
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .method-info p {
+            color: #64748b;
+            margin: 0;
+        }
+        
+        .communication-image {
+            text-align: center;
+        }
+        
+        .communication-image img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .academic-support {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+        
+        .support-card {
+            background: #f8fafc;
+            padding: 2.5rem;
+            border-radius: 16px;
+            border-left: 5px solid #10b981;
+            transition: all 0.3s ease;
+        }
+        
+        .support-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+        
+        .support-card h3 {
+            color: #1e293b;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .support-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        
+        .support-features li {
+            padding: 0.5rem 0;
+            color: #475569;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .support-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+        
+        .involvement-section {
+            padding: 100px 0;
+            background: #f8fafc;
+        }
+        
+        .involvement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .involvement-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .involvement-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .involvement-icon {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .resources-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .resources-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .resource-tab {
+            background: white;
+            border: 2px solid #e2e8f0;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .resource-tab.active {
+            background: #10b981;
+            border-color: #10b981;
+            color: white;
+        }
+        
+        .resource-content {
+            display: none;
+        }
+        
+        .resource-content.active {
+            display: block;
+        }
+        
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .resource-item {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid #10b981;
+        }
+        
+        .resource-item h4 {
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+        
+        .resource-item p {
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .resource-link {
+            background: #10b981;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .resource-link:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            text-decoration: none;
+            color: white;
+        }
+        
+        .events-section {
+            padding: 100px 0;
+            background: #1e293b;
+            color: white;
+        }
+        
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .event-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .event-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+        
+        .event-date {
+            background: #10b981;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        .event-card h3 {
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .event-card p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .communication-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .parent-links-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .resources-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2><a href="index.html" style="color: inherit; text-decoration: none;">Alpine High School</a></h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="students.html" class="nav-link">Students</a></li>
+                <li><a href="parents.html" class="nav-link active">Parents</a></li>
+                <li><a href="teachers.html" class="nav-link">Teachers</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="admissions.html" class="nav-link">Admissions</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="admissions.html" class="cta-button">Apply Now</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Parent & Family Resources</h1>
+            <p>Partner with us in your child's educational journey. Find everything you need to stay connected and support your student's success at Alpine High School.</p>
+        </div>
+    </section>
+
+    <!-- Parent Quick Links -->
+    <section class="parent-quick-links">
+        <div class="container">
+            <div class="section-header">
+                <h2>Parent Quick Links</h2>
+                <p>Essential resources and tools for parents and families</p>
+            </div>
+            <div class="parent-links-grid">
+                <a href="#" class="parent-link-card">
+                    <div class="parent-link-icon">👨‍👩‍👧‍👦</div>
+                    <h3>Parent Portal</h3>
+                    <p>Access grades, attendance, assignments, and communicate with teachers.</p>
+                </a>
+                
+                <a href="#" class="parent-link-card">
+                    <div class="parent-link-icon">📅</div>
+                    <h3>School Calendar</h3>
+                    <p>Important dates, events, conferences, and school holidays.</p>
+                </a>
+                
+                <a href="#" class="parent-link-card">
+                    <div class="parent-link-icon">🍽️</div>
+                    <h3>Meal Services</h3>
+                    <p>Lunch menus, meal plans, free/reduced lunch applications.</p>
+                </a>
+                
+                <a href="#" class="parent-link-card">
+                    <div class="parent-link-icon">🚌</div>
+                    <h3>Transportation</h3>
+                    <p>Bus routes, schedules, delays, and transportation requests.</p>
+                </a>
+                
+                <a href="#" class="parent-link-card">
+                    <div class="parent-link-icon">💰</div>
+                    <h3>Payment Center</h3>
+                    <p>Pay fees, lunch accounts, field trips, and activity costs online.</p>
+                </a>
+                
+                <a href="#" class="parent-link-card">
+                    <div class="parent-link-icon">📱</div>
+                    <h3>Emergency Alerts</h3>
+                    <p>Sign up for text/email alerts about closures and emergencies.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Communication -->
+    <section class="parent-communication">
+        <div class="container">
+            <div class="communication-grid">
+                <div class="communication-content">
+                    <h2>Stay Connected</h2>
+                    <p style="color: #64748b; margin-bottom: 2rem;">We believe strong communication between home and school is essential for student success. Here are the ways we keep you informed and involved.</p>
+                    
+                    <div class="communication-methods">
+                        <div class="method-card">
+                            <div class="method-icon">📧</div>
+                            <div class="method-info">
+                                <h3>Weekly Newsletters</h3>
+                                <p>Get updates on school events, achievements, and important announcements every Friday.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="method-card">
+                            <div class="method-icon">📱</div>
+                            <div class="method-info">
+                                <h3>Mobile App</h3>
+                                <p>Download our Alpine High app for instant access to grades, schedules, and notifications.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="method-card">
+                            <div class="method-icon">👨‍🏫</div>
+                            <div class="method-info">
+                                <h3>Parent-Teacher Conferences</h3>
+                                <p>Scheduled meetings twice a year, plus available upon request to discuss progress.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="communication-image">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80" alt="Parent-teacher communication">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academic Support -->
+    <section class="academic-support">
+        <div class="container">
+            <div class="section-header">
+                <h2>Supporting Your Child's Success</h2>
+                <p>Resources and services to help your student thrive academically and personally</p>
+            </div>
+            <div class="support-grid">
+                <div class="support-card">
+                    <h3>Academic Counseling</h3>
+                    <p style="color: #64748b; margin-bottom: 1.5rem;">Professional guidance for course selection, college planning, and academic challenges.</p>
+                    <ul class="support-features">
+                        <li>Individual academic planning sessions</li>
+                        <li>College and career counseling</li>
+                        <li>Study skills workshops</li>
+                        <li>Progress monitoring and intervention</li>
+                    </ul>
+                </div>
+                
+                <div class="support-card">
+                    <h3>Tutoring & Extra Help</h3>
+                    <p style="color: #64748b; margin-bottom: 1.5rem;">Multiple support options for students who need additional academic assistance.</p>
+                    <ul class="support-features">
+                        <li>Free peer tutoring programs</li>
+                        <li>Teacher office hours</li>
+                        <li>National Honor Society tutoring</li>
+                        <li>Online learning resources</li>
+                    </ul>
+                </div>
+                
+                <div class="support-card">
+                    <h3>Mental Health & Wellness</h3>
+                    <p style="color: #64748b; margin-bottom: 1.5rem;">Comprehensive support for student emotional and mental well-being.</p>
+                    <ul class="support-features">
+                        <li>Licensed school counselors</li>
+                        <li>Crisis intervention services</li>
+                        <li>Peer support programs</li>
+                        <li>Community resource referrals</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parent Involvement -->
+    <section class="involvement-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get Involved</h2>
+                <p>Join our school community and make a difference in your child's educational experience</p>
+            </div>
+            <div class="involvement-grid">
+                <div class="involvement-card">
+                    <div class="involvement-icon">🤝</div>
+                    <h3>Parent Teacher Association</h3>
+                    <p>Join the PTA to support school programs, fundraising efforts, and community building activities.</p>
+                </div>
+                
+                <div class="involvement-card">
+                    <div class="involvement-icon">🏫</div>
+                    <h3>School Advisory Council</h3>
+                    <p>Provide input on school policies, budget decisions, and strategic planning initiatives.</p>
+                </div>
+                
+                <div class="involvement-card">
+                    <div class="involvement-icon">👥</div>
+                    <h3>Volunteer Opportunities</h3>
+                    <p>Help with events, field trips, library assistance, and classroom support activities.</p>
+                </div>
+                
+                <div class="involvement-card">
+                    <div class="involvement-icon">🏆</div>
+                    <h3>Booster Clubs</h3>
+                    <p>Support athletic teams, arts programs, and academic clubs through fundraising and events.</p>
+                </div>
+                
+                <div class="involvement-card">
+                    <div class="involvement-icon">🎓</div>
+                    <h3>Graduation Committee</h3>
+                    <p>Help plan and organize graduation ceremonies, senior activities, and celebration events.</p>
+                </div>
+                
+                <div class="involvement-card">
+                    <div class="involvement-icon">💼</div>
+                    <h3>Career Mentorship</h3>
+                    <p>Share your professional expertise through career talks, job shadowing, and mentoring programs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources -->
+    <section class="resources-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Parent Resources</h2>
+                <p>Helpful information and tools to support your child's education</p>
+            </div>
+            
+            <div class="resources-tabs">
+                <button class="resource-tab active" onclick="showResourceTab('academic')">Academic Resources</button>
+                <button class="resource-tab" onclick="showResourceTab('health')">Health & Safety</button>
+                <button class="resource-tab" onclick="showResourceTab('technology')">Technology</button>
+                <button class="resource-tab" onclick="showResourceTab('college')">College Planning</button>
+            </div>
+            
+            <div id="academic" class="resource-content active">
+                <div class="resource-grid">
+                    <div class="resource-item">
+                        <h4>Study Tips for Parents</h4>
+                        <p>Strategies to help your child develop effective study habits and time management skills.</p>
+                        <a href="#" class="resource-link">Download Guide</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <h4>Homework Help Resources</h4>
+                        <p>Online tools, websites, and local resources to support homework completion.</p>
+                        <a href="#" class="resource-link">View Resources</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <h4>Grade Reporting Guide</h4>
+                        <p>Understanding our grading system, report cards, and progress monitoring.</p>
+                        <a href="#" class="resource-link">Read More</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <h4>Parent-Teacher Conference Tips</h4>
+                        <p>How to prepare for and make the most of conferences with your child's teachers.</p>
+                        <a href="#" class="resource-link">Get Tips</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="health" class="resource-content">
+                <div class="resource-grid">
+                    <div class="resource-item">
+                        <h4>Health & Immunization Requirements</h4>
+                        <p>Required vaccinations, health forms, and medical documentation needed for enrollment.</p>
+                        <a href="#" class="resource-link">View Requirements</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <h4>Medication Administration</h4>
+                        <p>Policies and procedures for students who need to take medication during school hours.</p>
+                        <a href="#" class="resource-link">Learn More</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <h4>Mental Health Resources</h4>
+                        <p>Support services, counseling resources, and community mental health programs.</p>
+                        <a href="#" class="resource-link">Find Help</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <h4>Nutrition & Wellness</h4>
+                        <p>Information about healthy eating, physical activity, and wellness programs.</p>
+                        <a href="#" class="resource-link">Read More</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="technology" class="resource-content">
+                <div class="resource-grid">
+                    <div class="resource-item">
+                        <h4>Device Program Information</h4>
+                        <p>1:1 laptop program, device care, insurance, and technical support for families.</p>
+                        <a href="#" class="resource-link">Learn More</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <h4>Internet Safety</h4>
+                        <p>Resources to help keep your child safe online and promote responsible digital citizenship.</p>
+                        <a href="#" class="resource-link">Safety Guide</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <h4>Parent Portal Guide</h4>
+                        <p>Step-by-step instructions for accessing grades, attendance, and teacher communications.</p>
+                        <a href="#" class="resource-link">Get Started</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <h4>Learning Management System</h4>
+                        <p>How to navigate our online learning platform and support your child's digital learning.</p>
+                        <a href="#" class="resource-link">View Tutorial</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="college" class="resource-content">
+                <div class="resource-grid">
+                    <div class="resource-item">
+                        <h4>College Planning Timeline</h4>
+                        <p>Year-by-year guide for college preparation, applications, and important deadlines.</p>
+                        <a href="#" class="resource-link">View Timeline</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <h4>Financial Aid & Scholarships</h4>
+                        <p>FAFSA information, scholarship opportunities, and college financing resources.</p>
+                        <a href="#" class="resource-link">Find Aid</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <h4>College Visit Planning</h4>
+                        <p>Tips for college visits, what to ask, and how to help your child evaluate schools.</p>
+                        <a href="#" class="resource-link">Plan Visits</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <h4>Career Exploration</h4>
+                        <p>Resources to help your child explore careers and connect education to future goals.</p>
+                        <a href="#" class="resource-link">Explore Careers</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Events -->
+    <section class="events-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 style="color: white;">Upcoming Parent Events</h2>
+                <p style="color: #cbd5e1;">Stay informed about important dates and opportunities to connect</p>
+            </div>
+            <div class="events-grid">
+                <div class="event-card">
+                    <div class="event-date">Oct 15, 2024</div>
+                    <h3>Parent-Teacher Conferences</h3>
+                    <p>Individual conferences to discuss student progress. Sign up online through the parent portal.</p>
+                </div>
+                
+                <div class="event-card">
+                    <div class="event-date">Oct 22, 2024</div>
+                    <h3>College Planning Workshop</h3>
+                    <p>Learn about college applications, financial aid, and supporting your student through the process.</p>
+                </div>
+                
+                <div class="event-card">
+                    <div class="event-date">Nov 5, 2024</div>
+                    <h3>PTA General Meeting</h3>
+                    <p>Join us for our monthly PTA meeting to discuss upcoming events and school initiatives.</p>
+                </div>
+                
+                <div class="event-card">
+                    <div class="event-date">Nov 12, 2024</div>
+                    <h3>Academic Awards Night</h3>
+                    <p>Celebrate student achievements in academics, arts, and community service.</p>
+                </div>
+                
+                <div class="event-card">
+                    <div class="event-date">Dec 3, 2024</div>
+                    <h3>Winter Concert</h3>
+                    <p>Join us for our annual winter concert featuring choir, band, and orchestra performances.</p>
+                </div>
+                
+                <div class="event-card">
+                    <div class="event-date">Dec 10, 2024</div>
+                    <h3>College Fair</h3>
+                    <p>Meet with representatives from over 50 colleges and universities to learn about programs and admissions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Alpine High School</h3>
+                    <p>Where excellence meets opportunity through exceptional education.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="students.html">Students</a></li>
+                        <li><a href="parents.html">Parents</a></li>
+                        <li><a href="teachers.html">Teachers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Parent Resources</h4>
+                    <ul>
+                        <li><a href="#">Parent Portal</a></li>
+                        <li><a href="#">School Calendar</a></li>
+                        <li><a href="#">Meal Services</a></li>
+                        <li><a href="#">Transportation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li>📍 123 Education Drive</li>
+                        <li>📞 (555) 123-4567</li>
+                        <li>✉️ info@alpinehigh.edu</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Alpine High School. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function showResourceTab(tabName) {
+            // Hide all resource contents
+            const resourceContents = document.querySelectorAll('.resource-content');
+            resourceContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            const tabButtons = document.querySelectorAll('.resource-tab');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show selected resource content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

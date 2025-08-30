@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teachers - Alpine High School</title>
+    <link rel="stylesheet" href="vibrant-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="loading-screen" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--gradient-cosmic); display: flex; align-items: center; justify-content: center; z-index: 10000; transition: opacity 0.5s;">
+        <div style="text-align: center; color: white;">
+            <div style="width: 50px; height: 50px; border: 3px solid rgba(255,255,255,0.3); border-top: 3px solid white; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px;"></div>
+            <h3>Loading Ultimate Experience...</h3>
+        </div>
+    </div>
+
+    <style>
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Alpine High School</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index-vibrant.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="students-vibrant.html" class="nav-link">Students</a>
+                </li>
+                <li class="nav-item">
+                    <a href="parents-vibrant.html" class="nav-link">Parents</a>
+                </li>
+                <li class="nav-item">
+                    <a href="teachers-ultimate.html" class="nav-link active">Teachers</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about-ultimate.html" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="admissions-ultimate.html" class="nav-link">Admissions</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">
+                Faculty & <span class="gradient-text">Staff Excellence</span>
+            </h1>
+            <p class="page-subtitle">Empowering educators to inspire the next generation</p>
+        </div>
+    </section>
+
+    <section class="teacher-dashboard">
+        <div class="container">
+            <h2 class="section-title">Teacher Portal</h2>
+            <div class="dashboard-grid">
+                <div class="dashboard-card interactive-element" data-animation="fadeInScale">
+                    <div class="dashboard-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3>Lesson Planning</h3>
+                    <p>Create, manage, and share dynamic lesson plans with integrated multimedia</p>
+                    <div class="dashboard-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">45</span>
+                            <span class="stat-label">Active Plans</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">12</span>
+                            <span class="stat-label">Shared</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary">Access Planner</button>
+                </div>
+
+                <div class="dashboard-card interactive-element" data-animation="fadeInScale" data-delay="100">
+                    <div class="dashboard-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Student Analytics</h3>
+                    <p>Track student progress with comprehensive analytics and insights</p>
+                    <div class="dashboard-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">127</span>
+                            <span class="stat-label">Students</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">A-</span>
+                            <span class="stat-label">Avg Grade</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary">View Analytics</button>
+                </div>
+
+                <div class="dashboard-card interactive-element" data-animation="fadeInScale" data-delay="200">
+                    <div class="dashboard-icon">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <h3>Professional Development</h3>
+                    <p>Access training resources and professional growth opportunities</p>
+                    <div class="dashboard-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">8</span>
+                            <span class="stat-label">Workshops</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">24</span>
+                            <span class="stat-label">Hours</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary">Explore PD</button>
+                </div>
+
+                <div class="dashboard-card interactive-element" data-animation="fadeInScale" data-delay="300">
+                    <div class="dashboard-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Communication Hub</h3>
+                    <p>Connect with students, parents, and colleagues efficiently</p>
+                    <div class="dashboard-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">23</span>
+                            <span class="stat-label">Messages</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">5</span>
+                            <span class="stat-label">Meetings</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary">Open Hub</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faculty-spotlight">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Meet Our Exceptional Faculty</h2>
+                <p class="section-subtitle">Dedicated educators making a difference every day</p>
+            </div>
+            <div class="faculty-grid">
+                <div class="faculty-card interactive-element" data-animation="fadeInLeft">
+                    <div class="faculty-image">
+                        <div class="faculty-avatar">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="faculty-badge">Department Head</div>
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Dr. Sarah Mitchell</h3>
+                        <p class="faculty-title">Mathematics Department</p>
+                        <p class="faculty-description">Leading innovative STEM education with 15 years of excellence in mathematical instruction and curriculum development.</p>
+                        <div class="faculty-achievements">
+                            <span class="achievement-tag">PhD Mathematics</span>
+                            <span class="achievement-tag">Teacher of the Year 2023</span>
+                            <span class="achievement-tag">Published Author</span>
+                        </div>
+                        <div class="faculty-contact">
+                            <button class="btn btn-secondary btn-small">Contact</button>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faculty-card interactive-element" data-animation="fadeInUp" data-delay="100">
+                    <div class="faculty-image">
+                        <div class="faculty-avatar">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <div class="faculty-badge">Research Leader</div>
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Prof. Michael Chen</h3>
+                        <p class="faculty-title">Science Department</p>
+                        <p class="faculty-description">Pioneering hands-on science education and leading our award-winning research programs.</p>
+                        <div class="faculty-achievements">
+                            <span class="achievement-tag">Science Olympiad Coach</span>
+                            <span class="achievement-tag">Research Grant Winner</span>
+                            <span class="achievement-tag">Innovation Award</span>
+                        </div>
+                        <div class="faculty-contact">
+                            <button class="btn btn-secondary btn-small">Contact</button>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faculty-card interactive-element" data-animation="fadeInRight" data-delay="200">
+                    <div class="faculty-image">
+                        <div class="faculty-avatar">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <div class="faculty-badge">Arts Director</div>
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Ms. Emma Rodriguez</h3>
+                        <p class="faculty-title">Fine Arts Department</p>
+                        <p class="faculty-description">Inspiring creativity and artistic expression through comprehensive arts education programs.</p>
+                        <div class="faculty-achievements">
+                            <span class="achievement-tag">MFA Art Education</span>
+                            <span class="achievement-tag">Gallery Artist</span>
+                            <span class="achievement-tag">Arts Integration Specialist</span>
+                        </div>
+                        <div class="faculty-contact">
+                            <button class="btn btn-secondary btn-small">Contact</button>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="resources-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Teaching Resources & Tools</h2>
+                <p class="section-subtitle">Everything you need for exceptional instruction</p>
+            </div>
+            <div class="resources-grid">
+                <div class="resource-card interactive-element">
+                    <div class="resource-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Digital Classroom Tools</h3>
+                    <p>Comprehensive suite of digital tools for modern classroom management and instruction.</p>
+                    <ul class="resource-features">
+                        <li><i class="fas fa-check"></i> Interactive whiteboard software</li>
+                        <li><i class="fas fa-check"></i> Student response systems</li>
+                        <li><i class="fas fa-check"></i> Multimedia content library</li>
+                        <li><i class="fas fa-check"></i> Assessment analytics</li>
+                    </ul>
+                    <button class="btn btn-primary">Explore Tools</button>
+                </div>
+
+                <div class="resource-card interactive-element" data-delay="100">
+                    <div class="resource-icon">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <h3>Curriculum Resources</h3>
+                    <p>Extensive library of curriculum materials aligned with state standards.</p>
+                    <ul class="resource-features">
+                        <li><i class="fas fa-check"></i> Standards-aligned content</li>
+                        <li><i class="fas fa-check"></i> Differentiated instruction materials</li>
+                        <li><i class="fas fa-check"></i> Assessment rubrics</li>
+                        <li><i class="fas fa-check"></i> Cross-curricular connections</li>
+                    </ul>
+                    <button class="btn btn-primary">Access Library</button>
+                </div>
+
+                <div class="resource-card interactive-element" data-delay="200">
+                    <div class="resource-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Professional Learning</h3>
+                    <p>Ongoing professional development opportunities for career growth.</p>
+                    <ul class="resource-features">
+                        <li><i class="fas fa-check"></i> Webinar series</li>
+                        <li><i class="fas fa-check"></i> Conference opportunities</li>
+                        <li><i class="fas fa-check"></i> Peer mentoring programs</li>
+                        <li><i class="fas fa-check"></i> Certification pathways</li>
+                    </ul>
+                    <button class="btn btn-primary">View Programs</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Alpine High School</h3>
+                    <p>Inspiring excellence, fostering growth, and building tomorrow's leaders through innovative education and vibrant community.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="students-vibrant.html">Students</a></li>
+                        <li><a href="parents-vibrant.html">Parents</a></li>
+                        <li><a href="teachers-ultimate.html">Teachers</a></li>
+                        <li><a href="about-ultimate.html">About</a></li>
+                        <li><a href="admissions-ultimate.html">Admissions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Teaching Resources</h4>
+                    <ul>
+                        <li><a href="#">Lesson Planning</a></li>
+                        <li><a href="#">Digital Tools</a></li>
+                        <li><a href="#">Professional Development</a></li>
+                        <li><a href="#">Assessment Resources</a></li>
+                        <li><a href="#">Collaboration Hub</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Alpine Drive, Mountain View, CA 94041</li>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@alpinehigh.edu</li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 7:30 AM - 6:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Alpine High School. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="ultimate-script.js"></script>
+</body>
+</html>
